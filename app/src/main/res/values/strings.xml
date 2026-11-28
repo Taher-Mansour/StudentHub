@@ -76,6 +76,13 @@
     <!-- Navigation -->
     <string name="tasks">Tâches</string>
 
+    <string name="subjects_title">Mes matières</string>
+    <string name="subjects_subtitle">Retrouvez toutes vos matières.</string>
+    <string name="subjects_empty">Vous n\'avez pas encore de matières.</string>
+    <string name="add_subject">Ajouter une matière</string>
+    <string name="subject_code_value">Code : %1$s</string>
+    <string name="subject_teacher_value">Enseignant : %1$s</string>
+    <string name="subject_teacher_unknown">Enseignant non renseigné</string>
 
     <!-- Pied de page -->
     <string name="login_footer">SIMPLE  •  SÉCURISÉ  •  PRATIQUE</string>

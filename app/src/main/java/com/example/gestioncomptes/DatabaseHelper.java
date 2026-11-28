@@ -11,6 +11,8 @@ import com.example.gestioncomptes.models.Subject;
 
 import org.mindrot.jbcrypt.BCrypt;
 
+import java.util.ArrayList;
+
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "gestion_comptes.db";
@@ -180,4 +182,73 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         return resultat != -1;
     }
+
+
+    // Récupérer les matières d'un utilisateur
+    public ArrayList<Subject> getSubjectsByUserId(int userId) {
+
+        ArrayList<Subject> subjects = new ArrayList<>();
+
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        Cursor cursor = db.query(
+                "subjects",
+                new String[]{
+                        "id",
+                        "name",
+                        "code",
+                        "teacher",
+                        "description",
+                        "user_id"
+                },
+                "user_id = ?",
+                new String[]{String.valueOf(userId)},
+                null,
+                null,
+                "name ASC"
+        );
+
+        while (cursor.moveToNext()) {
+
+            int id = cursor.getInt(
+                    cursor.getColumnIndexOrThrow("id")
+            );
+
+            String name = cursor.getString(
+                    cursor.getColumnIndexOrThrow("name")
+            );
+
+            String code = cursor.getString(
+                    cursor.getColumnIndexOrThrow("code")
+            );
+
+            String teacher = cursor.getString(
+                    cursor.getColumnIndexOrThrow("teacher")
+            );
+
+            String description = cursor.getString(
+                    cursor.getColumnIndexOrThrow("description")
+            );
+
+            int subjectUserId = cursor.getInt(
+                    cursor.getColumnIndexOrThrow("user_id")
+            );
+
+            Subject subject = new Subject(
+                    id,
+                    name,
+                    code,
+                    teacher,
+                    description,
+                    subjectUserId
+            );
+
+            subjects.add(subject);
+        }
+
+        cursor.close();
+
+        return subjects;
+    }
+
 }

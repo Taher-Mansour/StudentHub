@@ -77,6 +77,14 @@
     <!-- Navigation -->
     <string name="tasks">Tasks</string>
 
+    <string name="subjects_title">My Subjects</string>
+    <string name="subjects_subtitle">Find all your subjects here.</string>
+    <string name="subjects_empty">You don\'t have any subjects yet.</string>
+    <string name="add_subject">Add a subject</string>
+    <string name="subject_code_value">Code: %1$s</string>
+    <string name="subject_teacher_value">Teacher: %1$s</string>
+    <string name="subject_teacher_unknown">Teacher not specified</string>
+
     <!-- Footer -->
     <string name="login_footer">SIMPLE  •  SECURE  •  PRACTICAL</string>
 

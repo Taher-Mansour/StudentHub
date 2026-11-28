@@ -35,7 +35,9 @@
             android:hint="Nom de la matière *"
             android:inputType="textCapSentences"
             android:padding="14dp"
-            android:backgroundTint="#1565C0"
+            android:textColor="#102A43"
+            android:textColorHint="#64748B"
+            android:background="@drawable/bg_input_subject"
             android:layout_marginBottom="14dp" />
 
         <EditText
@@ -45,7 +47,9 @@
             android:hint="Code de la matière *"
             android:inputType="textCapCharacters"
             android:padding="14dp"
-            android:backgroundTint="#1565C0"
+            android:textColor="#102A43"
+            android:textColorHint="#64748B"
+            android:background="@drawable/bg_input_subject"
             android:layout_marginBottom="14dp" />
 
         <EditText
@@ -55,7 +59,9 @@
             android:hint="Nom de l'enseignant"
             android:inputType="textCapWords"
             android:padding="14dp"
-            android:backgroundTint="#1565C0"
+            android:textColor="#102A43"
+            android:textColorHint="#64748B"
+            android:background="@drawable/bg_input_subject"
             android:layout_marginBottom="14dp" />
 
         <EditText
@@ -66,7 +72,9 @@
             android:gravity="top"
             android:inputType="textMultiLine|textCapSentences"
             android:padding="14dp"
-            android:backgroundTint="#1565C0"
+            android:textColor="#102A43"
+            android:textColorHint="#64748B"
+            android:background="@drawable/bg_input_subject"
             android:layout_marginBottom="24dp" />
 
         <Button
