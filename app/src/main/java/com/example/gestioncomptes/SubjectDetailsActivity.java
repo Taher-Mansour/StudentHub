@@ -2,6 +2,7 @@
 
 import android.app.AlertDialog;
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
@@ -113,14 +114,71 @@ public class SubjectDetailsActivity extends AppCompatActivity {
     }
 
     // Confirmer la suppression
+
     private void confirmerSuppression() {
 
-        new AlertDialog.Builder(this)
-                .setTitle("Supprimer la matière")
-                .setMessage("Voulez-vous vraiment supprimer cette matière ?")
-                .setPositiveButton("Supprimer", (dialog, which) -> supprimerMatiere())
-                .setNegativeButton("Annuler", (dialog, which) -> dialog.dismiss())
-                .show();
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle("Supprimer cette matière ?")
+                .setMessage("Voulez-vous vraiment supprimer cette matière ? Cette action est irréversible.")
+                .setNegativeButton("Annuler", (dialogInterface, which) -> {
+                    dialogInterface.dismiss();
+                })
+                .setPositiveButton("Supprimer", (dialogInterface, which) -> {
+                    boolean resultat = databaseHelper.supprimerMatiere(
+                            subjectId, userId
+                    );
+
+                    if (resultat) {
+                        Toast.makeText(this,
+                                "Matière supprimée avec succès.",
+                                Toast.LENGTH_SHORT).show();
+                        finish();
+                    } else {
+                        Toast.makeText(this,
+                                "Erreur lors de la suppression.",
+                                Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .create();
+
+        dialog.setOnShowListener(dialogInterface -> {
+
+            dialog.getWindow().setBackgroundDrawableResource(
+                    R.drawable.bg_dialog_subject
+            );
+
+            // Couleur du titre
+            int titleId = getResources().getIdentifier(
+                    "alertTitle", "id", "android"
+            );
+
+            TextView title = dialog.findViewById(titleId);
+
+            if (title != null) {
+                title.setTextColor(Color.parseColor("#102A43"));
+                title.setTextSize(20);
+            }
+
+            // Couleur du message
+            int messageId = getResources().getIdentifier(
+                    "message", "id", "android"
+            );
+
+            TextView message = dialog.findViewById(messageId);
+
+            if (message != null) {
+                message.setTextColor(Color.parseColor("#64748B"));
+                message.setTextSize(15);
+            }
+
+            // Couleur des boutons
+            dialog.getButton(AlertDialog.BUTTON_NEGATIVE)
+                    .setTextColor(Color.parseColor("#1565C0"));
+
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                    .setTextColor(Color.parseColor("#C62828"));
+        });
+        dialog.show();
     }
 
     // Supprimer la matière
