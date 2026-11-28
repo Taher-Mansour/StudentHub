@@ -17,9 +17,19 @@ public class SubjectAdapter
         extends RecyclerView.Adapter<SubjectAdapter.SubjectViewHolder> {
 
     private ArrayList<Subject> subjects;
+    private final OnSubjectClickListener listener;
 
-    public SubjectAdapter(ArrayList<Subject> subjects) {
+    // Interface pour gérer le clic sur une matière
+    public interface OnSubjectClickListener {
+        void onSubjectClick(Subject subject);
+    }
+
+    public SubjectAdapter(
+            ArrayList<Subject> subjects,
+            OnSubjectClickListener listener) {
+
         this.subjects = subjects;
+        this.listener = listener;
     }
 
     @NonNull
@@ -53,7 +63,9 @@ public class SubjectAdapter
         if (teacher == null || teacher.trim().isEmpty()) {
             teacher = holder.itemView.getContext()
                     .getString(R.string.subject_teacher_unknown);
+
             holder.tvSubjectTeacher.setText(teacher);
+
         } else {
             holder.tvSubjectTeacher.setText(
                     holder.itemView.getContext().getString(
@@ -62,6 +74,13 @@ public class SubjectAdapter
                     )
             );
         }
+
+        // Ouvrir les détails au clic sur la carte
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) {
+                listener.onSubjectClick(subject);
+            }
+        });
     }
 
     @Override
@@ -76,7 +95,7 @@ public class SubjectAdapter
         notifyDataSetChanged();
     }
 
-    // Classe qui contient les composants d'une carte
+    // ViewHolder
     static class SubjectViewHolder extends RecyclerView.ViewHolder {
 
         TextView tvSubjectName;

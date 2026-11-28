@@ -251,4 +251,91 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return subjects;
     }
 
+
+    // Récupérer une matière précise appartenant à un utilisateur
+    public Subject getSubjectByIdAndUserId(int subjectId, int userId) {
+
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        Cursor cursor = db.query(
+                "subjects",
+                new String[]{
+                        "id",
+                        "name",
+                        "code",
+                        "teacher",
+                        "description",
+                        "user_id"
+                },
+                "id = ? AND user_id = ?",
+                new String[]{
+                        String.valueOf(subjectId),
+                        String.valueOf(userId)
+                },
+                null,
+                null,
+                null
+        );
+
+        Subject subject = null;
+
+        if (cursor.moveToFirst()) {
+            subject = new Subject(
+                    cursor.getInt(cursor.getColumnIndexOrThrow("id")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("name")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("code")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("teacher")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("description")),
+                    cursor.getInt(cursor.getColumnIndexOrThrow("user_id"))
+            );
+        }
+
+        cursor.close();
+
+        return subject;
+    }
+
+    // Modifier une matière appartenant à un utilisateur
+    public boolean modifierMatiere(Subject subject) {
+
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        ContentValues values = new ContentValues();
+
+        values.put("name", subject.getName());
+        values.put("code", subject.getCode());
+        values.put("teacher", subject.getTeacher());
+        values.put("description", subject.getDescription());
+
+        int resultat = db.update(
+                "subjects",
+                values,
+                "id = ? AND user_id = ?",
+                new String[]{
+                        String.valueOf(subject.getId()),
+                        String.valueOf(subject.getUserId())
+                }
+        );
+
+        return resultat > 0;
+    }
+
+    // Supprimer une matière appartenant à un utilisateur
+    public boolean supprimerMatiere(int subjectId, int userId) {
+
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        int resultat = db.delete(
+                "subjects",
+                "id = ? AND user_id = ?",
+                new String[]{
+                        String.valueOf(subjectId),
+                        String.valueOf(userId)
+                }
+        );
+
+        return resultat > 0;
+    }
+
+
 }

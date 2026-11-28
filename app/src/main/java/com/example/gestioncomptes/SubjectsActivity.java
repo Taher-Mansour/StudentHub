@@ -31,15 +31,12 @@ public class SubjectsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_subjects);
 
-        // Initialiser les composants
         rvSubjects = findViewById(R.id.rvSubjects);
         tvEmptySubjects = findViewById(R.id.tvEmptySubjects);
         btnAddSubject = findViewById(R.id.btnAddSubject);
 
-        // Initialiser la base de données
         databaseHelper = new DatabaseHelper(this);
 
-        // Récupérer l'identifiant de l'utilisateur connecté
         userId = getIntent().getIntExtra("USER_ID", -1);
 
         if (userId == -1) {
@@ -51,27 +48,42 @@ public class SubjectsActivity extends AppCompatActivity {
             return;
         }
 
-        // Configurer RecyclerView
         rvSubjects.setLayoutManager(new LinearLayoutManager(this));
 
-        subjectAdapter = new SubjectAdapter(new ArrayList<>());
+        // Initialiser l'adaptateur avec le gestionnaire de clic
+        subjectAdapter = new SubjectAdapter(
+                new ArrayList<>(),
+                subject -> ouvrirDetailsMatiere(subject)
+        );
+
         rvSubjects.setAdapter(subjectAdapter);
 
-        // Ouvrir l'écran d'ajout
+        // Bouton Ajouter
         btnAddSubject.setOnClickListener(v -> {
-
             Intent intent = new Intent(
                     SubjectsActivity.this,
                     AddSubjectActivity.class
             );
 
             intent.putExtra("USER_ID", userId);
-
             startActivity(intent);
         });
 
-        // Charger les matières
         chargerMatieres();
+    }
+
+    // Ouvrir les détails d'une matière
+    private void ouvrirDetailsMatiere(Subject subject) {
+
+        Intent intent = new Intent(
+                SubjectsActivity.this,
+                SubjectDetailsActivity.class
+        );
+
+        intent.putExtra("SUBJECT_ID", subject.getId());
+        intent.putExtra("USER_ID", userId);
+
+        startActivity(intent);
     }
 
     // Charger les matières de l'utilisateur connecté
@@ -82,20 +94,16 @@ public class SubjectsActivity extends AppCompatActivity {
 
         subjectAdapter.updateSubjects(subjects);
 
-        // Afficher un message si la liste est vide
         if (subjects.isEmpty()) {
-
             tvEmptySubjects.setVisibility(TextView.VISIBLE);
             rvSubjects.setVisibility(RecyclerView.GONE);
-
         } else {
-
             tvEmptySubjects.setVisibility(TextView.GONE);
             rvSubjects.setVisibility(RecyclerView.VISIBLE);
         }
     }
 
-    // Actualiser la liste au retour de l'écran d'ajout
+    // Actualiser la liste au retour
     @Override
     protected void onResume() {
         super.onResume();
