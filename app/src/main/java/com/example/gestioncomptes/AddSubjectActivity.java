@@ -1,4 +1,3 @@
-
 package com.example.gestioncomptes;
 
 import android.os.Bundle;
@@ -12,71 +11,106 @@ import com.example.gestioncomptes.models.Subject;
 
 public class AddSubjectActivity extends AppCompatActivity {
 
+    public static final String EXTRA_USER_ID = "USER_ID";
+    public static final String EXTRA_SUBJECT_ID = "SUBJECT_ID";
+
     private EditText etSubjectName;
     private EditText etSubjectCode;
     private EditText etSubjectTeacher;
     private EditText etSubjectDescription;
-
     private Button btnSaveSubject;
 
     private DatabaseHelper databaseHelper;
 
     private int userId;
+    private int subjectId = -1;
+    private boolean modeModification = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_add_subject);
 
-        // Récupérer les composants
-        etSubjectName = findViewById(R.id.etSubjectName);
-        etSubjectCode = findViewById(R.id.etSubjectCode);
-        etSubjectTeacher = findViewById(R.id.etSubjectTeacher);
-        etSubjectDescription = findViewById(R.id.etSubjectDescription);
-
-        btnSaveSubject = findViewById(R.id.btnSaveSubject);
-
-        // Initialiser la base de données
         databaseHelper = new DatabaseHelper(this);
 
-        // Récupérer l'identifiant de l'utilisateur connecté
-        userId = getIntent().getIntExtra("USER_ID", -1);
+        initialiserVues();
+        recupererParametres();
 
         if (userId == -1) {
-            Toast.makeText(this,
-                    "Utilisateur non identifié",
+            Toast.makeText(this, "Utilisateur introuvable",
                     Toast.LENGTH_SHORT).show();
-
             finish();
             return;
         }
 
-        // Enregistrer la matière
-        btnSaveSubject.setOnClickListener(v -> ajouterMatiere());
+        if (modeModification) {
+            chargerMatiere();
+        }
+
+        btnSaveSubject.setOnClickListener(v -> enregistrerMatiere());
     }
 
-    private void ajouterMatiere() {
+    private void initialiserVues() {
+        etSubjectName = findViewById(R.id.etSubjectName);
+        etSubjectCode = findViewById(R.id.etSubjectCode);
+        etSubjectTeacher = findViewById(R.id.etSubjectTeacher);
+        etSubjectDescription = findViewById(R.id.etSubjectDescription);
+        btnSaveSubject = findViewById(R.id.btnSaveSubject);
+    }
 
+    private void recupererParametres() {
+        userId = getIntent().getIntExtra(EXTRA_USER_ID, -1);
+
+        if (getIntent().hasExtra(EXTRA_SUBJECT_ID)) {
+            subjectId = getIntent().getIntExtra(EXTRA_SUBJECT_ID, -1);
+            modeModification = true;
+            btnSaveSubject.setText("Enregistrer les modifications");
+        }
+    }
+
+    private void chargerMatiere() {
+        if (subjectId == -1) {
+            Toast.makeText(this, "Identifiant de matière invalide",
+                    Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
+
+        Subject subject = databaseHelper.getSubjectByIdAndUserId(
+                subjectId, userId
+        );
+
+        if (subject == null) {
+            Toast.makeText(this, "Matière introuvable",
+                    Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
+
+        etSubjectName.setText(subject.getName());
+        etSubjectCode.setText(subject.getCode());
+        etSubjectTeacher.setText(subject.getTeacher());
+        etSubjectDescription.setText(subject.getDescription());
+    }
+
+    private void enregistrerMatiere() {
         String name = etSubjectName.getText().toString().trim();
         String code = etSubjectCode.getText().toString().trim();
-
         String teacher = etSubjectTeacher.getText().toString().trim();
         String description = etSubjectDescription.getText().toString().trim();
 
-        // Vérification des champs obligatoires
         if (name.isEmpty()) {
-            etSubjectName.setError("Le nom est obligatoire");
+            etSubjectName.setError("Le nom de la matière est obligatoire");
             etSubjectName.requestFocus();
             return;
         }
 
         if (code.isEmpty()) {
-            etSubjectCode.setError("Le code est obligatoire");
+            etSubjectCode.setError("Le code de la matière est obligatoire");
             etSubjectCode.requestFocus();
             return;
         }
 
-        // Créer l'objet Subject
         Subject subject = new Subject(
                 name,
                 code,
@@ -85,22 +119,31 @@ public class AddSubjectActivity extends AppCompatActivity {
                 userId
         );
 
-        // Enregistrer dans SQLite
-        boolean resultat = databaseHelper.ajouterMatiere(subject);
+        if (modeModification) {
+            subject.setId(subjectId);
 
-        if (resultat) {
+            boolean resultat = databaseHelper.modifierMatiere(subject);
 
-            Toast.makeText(this,
-                    "Matière ajoutée avec succès",
-                    Toast.LENGTH_SHORT).show();
-
-            finish();
+            if (resultat) {
+                Toast.makeText(this, "Matière modifiée avec succès.",
+                        Toast.LENGTH_SHORT).show();
+                finish();
+            } else {
+                Toast.makeText(this, "Erreur lors de la modification.",
+                        Toast.LENGTH_SHORT).show();
+            }
 
         } else {
+            boolean resultat = databaseHelper.ajouterMatiere(subject);
 
-            Toast.makeText(this,
-                    "Erreur lors de l'ajout de la matière",
-                    Toast.LENGTH_SHORT).show();
+            if (resultat) {
+                Toast.makeText(this, "Matière ajoutée avec succès.",
+                        Toast.LENGTH_SHORT).show();
+                finish();
+            } else {
+                Toast.makeText(this, "Erreur lors de l'ajout.",
+                        Toast.LENGTH_SHORT).show();
+            }
         }
     }
 }

@@ -12,6 +12,7 @@
         android:padding="24dp">
 
         <TextView
+            android:id="@+id/tvSubjectFormTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Ajouter une matière"
@@ -21,13 +22,13 @@
             android:layout_marginBottom="8dp" />
 
         <TextView
+            android:id="@+id/tvSubjectFormSubtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Remplissez les informations de la matière."
             android:textColor="#64748B"
             android:textSize="14sp"
             android:layout_marginBottom="24dp" />
-
         <EditText
             android:id="@+id/etSubjectName"
             android:layout_width="match_parent"

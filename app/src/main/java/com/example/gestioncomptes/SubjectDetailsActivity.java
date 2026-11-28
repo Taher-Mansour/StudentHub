@@ -67,6 +67,15 @@ public class SubjectDetailsActivity extends AppCompatActivity {
         btnDeleteSubject.setOnClickListener(v -> confirmerSuppression());
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        if (databaseHelper != null && subjectId != -1 && userId != -1) {
+            chargerDetails();
+        }
+    }
+
     // Récupérer et afficher les informations
     private void chargerDetails() {
 
@@ -136,10 +145,15 @@ public class SubjectDetailsActivity extends AppCompatActivity {
         }
     }
 
-    // Modification : connexion au formulaire à l'étape suivante
     private void modifierMatiere() {
-        Toast.makeText(this,
-                "La modification sera activée à l'étape suivante",
-                Toast.LENGTH_SHORT).show();
+        Intent intent = new Intent(
+                SubjectDetailsActivity.this,
+                AddSubjectActivity.class
+        );
+
+        intent.putExtra("USER_ID", userId);
+        intent.putExtra("SUBJECT_ID", subjectId);
+
+        startActivity(intent);
     }
 }
