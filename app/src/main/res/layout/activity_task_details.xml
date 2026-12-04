@@ -97,6 +97,21 @@
             android:layout_height="50dp"
             android:layout_marginBottom="24dp" />
 
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Statut"
+            android:textColor="#172B4D"
+            android:textStyle="bold" />
+
+        <Spinner
+            android:id="@+id/spTaskStatus"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginBottom="24dp" />
+
+
         <Button
             android:id="@+id/btnUpdateTask"
             android:layout_width="match_parent"

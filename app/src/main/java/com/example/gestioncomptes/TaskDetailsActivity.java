@@ -23,7 +23,11 @@ public class TaskDetailsActivity extends AppCompatActivity {
 
     private EditText etTaskTitle, etTaskDescription;
     private TextView tvTaskDueDate;
-    private Spinner spTaskPriority, spTaskSubject;
+
+    private Spinner spTaskPriority;
+    private Spinner spTaskSubject;
+    private Spinner spTaskStatus;
+
     private Button btnUpdateTask, btnBackTask;
 
     private DatabaseHelper databaseHelper;
@@ -56,26 +60,39 @@ public class TaskDetailsActivity extends AppCompatActivity {
         }
 
         chargerPriorites();
+        chargerStatuts();
         chargerMatieres();
         chargerTache();
+
+        if (task == null) {
+            return;
+        }
+
         configurerDate();
         configurerBoutons();
     }
 
     private void initialiserComposants() {
+
         etTaskTitle = findViewById(R.id.etTaskTitle);
         etTaskDescription = findViewById(R.id.etTaskDescription);
         tvTaskDueDate = findViewById(R.id.tvTaskDueDate);
 
         spTaskPriority = findViewById(R.id.spTaskPriority);
         spTaskSubject = findViewById(R.id.spTaskSubject);
+        spTaskStatus = findViewById(R.id.spTaskStatus);
 
         btnUpdateTask = findViewById(R.id.btnUpdateTask);
         btnBackTask = findViewById(R.id.btnBackTask);
     }
 
     private void chargerPriorites() {
-        String[] priorities = {"Faible", "Moyenne", "Élevée"};
+
+        String[] priorities = {
+                "Faible",
+                "Moyenne",
+                "Élevée"
+        };
 
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this,
@@ -90,7 +107,29 @@ public class TaskDetailsActivity extends AppCompatActivity {
         spTaskPriority.setAdapter(adapter);
     }
 
+    private void chargerStatuts() {
+
+        String[] statuts = {
+                "À faire",
+                "En cours",
+                "Terminée"
+        };
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_spinner_item,
+                statuts
+        );
+
+        adapter.setDropDownViewResource(
+                android.R.layout.simple_spinner_dropdown_item
+        );
+
+        spTaskStatus.setAdapter(adapter);
+    }
+
     private void chargerMatieres() {
+
         subjects = databaseHelper.getSubjectsByUserId(userId);
 
         ArrayList<String> noms = new ArrayList<>();
@@ -113,6 +152,7 @@ public class TaskDetailsActivity extends AppCompatActivity {
     }
 
     private void chargerTache() {
+
         task = databaseHelper.getTaskByIdAndUserId(taskId, userId);
 
         if (task == null) {
@@ -130,21 +170,40 @@ public class TaskDetailsActivity extends AppCompatActivity {
         tvTaskDueDate.setText(dueDate);
 
         selectionnerPriorite(task.getPriority());
+        selectionnerStatut(task.getStatus());
         selectionnerMatiere(task.getSubjectId());
     }
 
     private void selectionnerPriorite(String priority) {
+
         for (int i = 0; i < spTaskPriority.getCount(); i++) {
+
             if (spTaskPriority.getItemAtPosition(i)
                     .toString().equals(priority)) {
+
                 spTaskPriority.setSelection(i);
                 return;
             }
         }
     }
 
+    private void selectionnerStatut(String status) {
+
+        for (int i = 0; i < spTaskStatus.getCount(); i++) {
+
+            if (spTaskStatus.getItemAtPosition(i)
+                    .toString().equals(status)) {
+
+                spTaskStatus.setSelection(i);
+                return;
+            }
+        }
+    }
+
     private void selectionnerMatiere(int subjectId) {
+
         for (int i = 0; i < subjects.size(); i++) {
+
             if (subjects.get(i).getId() == subjectId) {
                 spTaskSubject.setSelection(i);
                 return;
@@ -153,19 +212,23 @@ public class TaskDetailsActivity extends AppCompatActivity {
     }
 
     private void configurerDate() {
+
         tvTaskDueDate.setOnClickListener(v -> afficherDatePicker());
     }
 
     private void afficherDatePicker() {
+
         Calendar calendar = Calendar.getInstance();
 
         try {
             String[] parts = dueDate.split("-");
+
             calendar.set(
                     Integer.parseInt(parts[0]),
                     Integer.parseInt(parts[1]) - 1,
                     Integer.parseInt(parts[2])
             );
+
         } catch (Exception ignored) {
             // Utiliser la date actuelle si la date est invalide.
         }
@@ -173,6 +236,7 @@ public class TaskDetailsActivity extends AppCompatActivity {
         DatePickerDialog dialog = new DatePickerDialog(
                 this,
                 (view, year, month, day) -> {
+
                     dueDate = String.format(
                             Locale.getDefault(),
                             "%04d-%02d-%02d",
@@ -192,12 +256,16 @@ public class TaskDetailsActivity extends AppCompatActivity {
     }
 
     private void configurerBoutons() {
+
         btnUpdateTask.setOnClickListener(v -> modifierTache());
+
         btnBackTask.setOnClickListener(v -> finish());
     }
 
     private void modifierTache() {
+
         String title = etTaskTitle.getText().toString().trim();
+
         String description =
                 etTaskDescription.getText().toString().trim();
 
@@ -214,30 +282,52 @@ public class TaskDetailsActivity extends AppCompatActivity {
             return;
         }
 
-        if (subjects.isEmpty()) {
+        if (subjects == null || subjects.isEmpty()) {
             Toast.makeText(this,
                     "Aucune matière disponible.",
                     Toast.LENGTH_SHORT).show();
             return;
         }
 
-        Subject subject =
-                subjects.get(spTaskSubject.getSelectedItemPosition());
+        int selectedSubjectPosition =
+                spTaskSubject.getSelectedItemPosition();
+
+        if (selectedSubjectPosition < 0 ||
+                selectedSubjectPosition >= subjects.size()) {
+            Toast.makeText(this,
+                    "Veuillez sélectionner une matière.",
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        Subject subject = subjects.get(selectedSubjectPosition);
 
         task.setTitle(title);
         task.setDescription(description);
         task.setDueDate(dueDate);
-        task.setPriority(spTaskPriority.getSelectedItem().toString());
+
+        task.setPriority(
+                spTaskPriority.getSelectedItem().toString()
+        );
+
+        task.setStatus(
+                spTaskStatus.getSelectedItem().toString()
+        );
+
         task.setSubjectId(subject.getId());
 
         boolean success = databaseHelper.modifierTache(task);
 
         if (success) {
+
             Toast.makeText(this,
                     "Tâche modifiée avec succès !",
                     Toast.LENGTH_SHORT).show();
+
             finish();
+
         } else {
+
             Toast.makeText(this,
                     "Erreur lors de la modification.",
                     Toast.LENGTH_SHORT).show();
