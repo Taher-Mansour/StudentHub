@@ -1,0 +1,219 @@
+
+package com.example.gestioncomptes;
+
+import android.app.DatePickerDialog;
+import android.os.Bundle;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Spinner;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.gestioncomptes.models.Subject;
+import com.example.gestioncomptes.models.Task;
+
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Locale;
+
+public class AddTaskActivity extends AppCompatActivity {
+
+    private EditText etTitle, etDescription;
+    private TextView tvDueDate;
+    private Spinner spPriority, spSubject;
+    private Button btnSave, btnCancel;
+
+    private DatabaseHelper databaseHelper;
+
+    private int userId;
+    private String dueDate = "";
+
+    private ArrayList<Subject> subjects;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_add_task);
+
+        userId = getIntent().getIntExtra("USER_ID", -1);
+
+        databaseHelper = new DatabaseHelper(this);
+
+        initialiserComposants();
+        configurerPriorites();
+        chargerMatieres();
+        configurerDate();
+        configurerBoutons();
+    }
+
+    private void initialiserComposants() {
+        etTitle = findViewById(R.id.etTitle);
+        etDescription = findViewById(R.id.etDescription);
+        tvDueDate = findViewById(R.id.tvDueDate);
+
+        spPriority = findViewById(R.id.spPriority);
+        spSubject = findViewById(R.id.spSubject);
+
+        btnSave = findViewById(R.id.btnSave);
+        btnCancel = findViewById(R.id.btnCancel);
+    }
+
+    private void configurerPriorites() {
+        String[] priorities = {
+                "Faible",
+                "Moyenne",
+                "Élevée"
+        };
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_spinner_item,
+                priorities
+        );
+
+        adapter.setDropDownViewResource(
+                android.R.layout.simple_spinner_dropdown_item
+        );
+
+        spPriority.setAdapter(adapter);
+    }
+
+    private void chargerMatieres() {
+        subjects = databaseHelper.getSubjectsByUserId(userId);
+
+        ArrayList<String> nomsMatieres = new ArrayList<>();
+
+        for (Subject subject : subjects) {
+            nomsMatieres.add(subject.getName());
+        }
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_spinner_item,
+                nomsMatieres
+        );
+
+        adapter.setDropDownViewResource(
+                android.R.layout.simple_spinner_dropdown_item
+        );
+
+        spSubject.setAdapter(adapter);
+
+        if (subjects.isEmpty()) {
+            btnSave.setEnabled(false);
+
+            Toast.makeText(
+                    this,
+                    "Ajoutez d'abord une matière.",
+                    Toast.LENGTH_LONG
+            ).show();
+        }
+    }
+
+    private void configurerDate() {
+        tvDueDate.setOnClickListener(v -> afficherDatePicker());
+    }
+
+    private void afficherDatePicker() {
+        Calendar calendar = Calendar.getInstance();
+
+        int year = calendar.get(Calendar.YEAR);
+        int month = calendar.get(Calendar.MONTH);
+        int day = calendar.get(Calendar.DAY_OF_MONTH);
+
+        DatePickerDialog dialog = new DatePickerDialog(
+                this,
+                (view, selectedYear, selectedMonth, selectedDay) -> {
+                    dueDate = String.format(
+                            Locale.getDefault(),
+                            "%04d-%02d-%02d",
+                            selectedYear,
+                            selectedMonth + 1,
+                            selectedDay
+                    );
+
+                    tvDueDate.setText(dueDate);
+                },
+                year,
+                month,
+                day
+        );
+
+        dialog.getDatePicker().setMinDate(
+                System.currentTimeMillis() - 1000
+        );
+
+        dialog.show();
+    }
+
+    private void configurerBoutons() {
+        btnSave.setOnClickListener(v -> enregistrerTache());
+
+        btnCancel.setOnClickListener(v -> finish());
+    }
+
+    private void enregistrerTache() {
+        String title = etTitle.getText().toString().trim();
+        String description = etDescription.getText().toString().trim();
+
+        if (userId == -1) {
+            Toast.makeText(this,
+                    "Utilisateur introuvable.",
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (title.isEmpty()) {
+            etTitle.setError("Veuillez saisir un titre");
+            etTitle.requestFocus();
+            return;
+        }
+
+        if (dueDate.isEmpty()) {
+            Toast.makeText(this,
+                    "Veuillez sélectionner une date limite.",
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (subjects == null || subjects.isEmpty()) {
+            Toast.makeText(this,
+                    "Aucune matière disponible.",
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        Subject selectedSubject =
+                subjects.get(spSubject.getSelectedItemPosition());
+
+        String priority =
+                spPriority.getSelectedItem().toString();
+
+        Task task = new Task();
+
+        task.setTitle(title);
+        task.setDescription(description);
+        task.setDueDate(dueDate);
+        task.setPriority(priority);
+        task.setStatus("À faire");
+        task.setSubjectId(selectedSubject.getId());
+        task.setUserId(userId);
+
+        boolean success = databaseHelper.ajouterTache(task);
+
+        if (success) {
+            Toast.makeText(this,
+                    "Tâche ajoutée avec succès !",
+                    Toast.LENGTH_SHORT).show();
+
+            finish();
+        } else {
+            Toast.makeText(this,
+                    "Erreur lors de l'ajout de la tâche.",
+                    Toast.LENGTH_SHORT).show();
+        }
+    }
+}

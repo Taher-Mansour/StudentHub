@@ -79,9 +79,13 @@ public class HomeActivity extends AppCompatActivity {
         });
 
         navTaches.setOnClickListener(v -> {
-            Toast.makeText(this,
-                    "Section Mes tâches",
-                    Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(
+                    HomeActivity.this,
+                    AddTaskActivity.class
+            );
+
+            intent.putExtra("USER_ID", userId);
+            startActivity(intent);
         });
 
         navProfil.setOnClickListener(v -> {
