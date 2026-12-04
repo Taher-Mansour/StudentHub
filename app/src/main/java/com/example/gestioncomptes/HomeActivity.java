@@ -79,12 +79,14 @@ public class HomeActivity extends AppCompatActivity {
         });
 
         navTaches.setOnClickListener(v -> {
+
             Intent intent = new Intent(
                     HomeActivity.this,
-                    AddTaskActivity.class
+                    TasksActivity.class
             );
 
             intent.putExtra("USER_ID", userId);
+
             startActivity(intent);
         });
 

@@ -1,0 +1,76 @@
+
+package com.example.gestioncomptes;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.gestioncomptes.models.Task;
+
+import java.util.ArrayList;
+
+public class TasksActivity extends AppCompatActivity {
+
+    private RecyclerView rvTasks;
+    private TextView tvEmptyTasks;
+
+    private DatabaseHelper databaseHelper;
+    private TaskAdapter taskAdapter;
+
+    private int userId;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_tasks);
+
+        userId = getIntent().getIntExtra("USER_ID", -1);
+
+        databaseHelper = new DatabaseHelper(this);
+
+        rvTasks = findViewById(R.id.rvTasks);
+        tvEmptyTasks = findViewById(R.id.tvEmptyTasks);
+
+        rvTasks.setLayoutManager(new LinearLayoutManager(this));
+
+        afficherTaches();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        if (databaseHelper != null && rvTasks != null) {
+            afficherTaches();
+        }
+    }
+
+    private void afficherTaches() {
+
+        if (userId == -1) {
+            rvTasks.setVisibility(View.GONE);
+            tvEmptyTasks.setVisibility(View.VISIBLE);
+            tvEmptyTasks.setText("Utilisateur introuvable.");
+            return;
+        }
+
+        ArrayList<Task> tasks =
+                databaseHelper.getTasksByUserId(userId);
+
+        if (tasks.isEmpty()) {
+            rvTasks.setVisibility(View.GONE);
+            tvEmptyTasks.setVisibility(View.VISIBLE);
+            tvEmptyTasks.setText("Aucune tâche enregistrée.");
+        } else {
+            rvTasks.setVisibility(View.VISIBLE);
+            tvEmptyTasks.setVisibility(View.GONE);
+
+            taskAdapter = new TaskAdapter(tasks);
+            rvTasks.setAdapter(taskAdapter);
+        }
+    }
+}

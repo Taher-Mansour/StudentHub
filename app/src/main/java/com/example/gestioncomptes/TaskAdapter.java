@@ -1,0 +1,82 @@
+
+package com.example.gestioncomptes;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.gestioncomptes.models.Task;
+
+import java.util.ArrayList;
+
+public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder> {
+
+    private final ArrayList<Task> tasks;
+
+    public TaskAdapter(ArrayList<Task> tasks) {
+        this.tasks = tasks;
+    }
+
+    @NonNull
+    @Override
+    public TaskViewHolder onCreateViewHolder(
+            @NonNull ViewGroup parent,
+            int viewType) {
+
+        View view = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.item_task, parent, false);
+
+        return new TaskViewHolder(view);
+    }
+
+    @Override
+    public void onBindViewHolder(
+            @NonNull TaskViewHolder holder,
+            int position) {
+
+        Task task = tasks.get(position);
+
+        holder.tvTitle.setText(task.getTitle());
+
+        String description = task.getDescription();
+
+        if (description == null || description.trim().isEmpty()) {
+            holder.tvDescription.setVisibility(View.GONE);
+        } else {
+            holder.tvDescription.setVisibility(View.VISIBLE);
+            holder.tvDescription.setText(description);
+        }
+
+        holder.tvDate.setText("Date limite : " + task.getDueDate());
+        holder.tvPriority.setText("Priorité : " + task.getPriority());
+        holder.tvStatus.setText(task.getStatus());
+    }
+
+    @Override
+    public int getItemCount() {
+        return tasks.size();
+    }
+
+    static class TaskViewHolder extends RecyclerView.ViewHolder {
+
+        TextView tvTitle;
+        TextView tvDescription;
+        TextView tvDate;
+        TextView tvPriority;
+        TextView tvStatus;
+
+        public TaskViewHolder(@NonNull View itemView) {
+            super(itemView);
+
+            tvTitle = itemView.findViewById(R.id.tvTaskTitle);
+            tvDescription = itemView.findViewById(R.id.tvTaskDescription);
+            tvDate = itemView.findViewById(R.id.tvTaskDate);
+            tvPriority = itemView.findViewById(R.id.tvTaskPriority);
+            tvStatus = itemView.findViewById(R.id.tvTaskStatus);
+        }
+    }
+}
