@@ -1,4 +1,5 @@
-    package com.example.gestioncomptes;
+
+package com.example.gestioncomptes;
 
 import android.app.AlertDialog;
 import android.content.Intent;
@@ -34,7 +35,6 @@ public class SubjectDetailsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_subject_details);
 
-        // Initialiser les composants
         tvDetailName = findViewById(R.id.tvDetailName);
         tvDetailCode = findViewById(R.id.tvDetailCode);
         tvDetailTeacher = findViewById(R.id.tvDetailTeacher);
@@ -43,28 +43,25 @@ public class SubjectDetailsActivity extends AppCompatActivity {
         btnEditSubject = findViewById(R.id.btnEditSubject);
         btnDeleteSubject = findViewById(R.id.btnDeleteSubject);
 
-        // Initialiser la base de données
         databaseHelper = new DatabaseHelper(this);
 
-        // Récupérer les identifiants transmis
         subjectId = getIntent().getIntExtra("SUBJECT_ID", -1);
         userId = getIntent().getIntExtra("USER_ID", -1);
 
         if (subjectId == -1 || userId == -1) {
-            Toast.makeText(this,
-                    "Informations manquantes",
-                    Toast.LENGTH_SHORT).show();
+            Toast.makeText(
+                    this,
+                    R.string.missing_information,
+                    Toast.LENGTH_SHORT
+            ).show();
+
             finish();
             return;
         }
 
-        // Charger les détails
         chargerDetails();
 
-        // Bouton Modifier : sera relié au formulaire à l'étape suivante
         btnEditSubject.setOnClickListener(v -> modifierMatiere());
-
-        // Bouton Supprimer
         btnDeleteSubject.setOnClickListener(v -> confirmerSuppression());
     }
 
@@ -77,7 +74,6 @@ public class SubjectDetailsActivity extends AppCompatActivity {
         }
     }
 
-    // Récupérer et afficher les informations
     private void chargerDetails() {
 
         subject = databaseHelper.getSubjectByIdAndUserId(
@@ -86,9 +82,12 @@ public class SubjectDetailsActivity extends AppCompatActivity {
         );
 
         if (subject == null) {
-            Toast.makeText(this,
-                    "Matière introuvable",
-                    Toast.LENGTH_SHORT).show();
+            Toast.makeText(
+                    this,
+                    R.string.subject_not_found,
+                    Toast.LENGTH_SHORT
+            ).show();
+
             finish();
             return;
         }
@@ -99,7 +98,7 @@ public class SubjectDetailsActivity extends AppCompatActivity {
         String teacher = subject.getTeacher();
 
         if (teacher == null || teacher.trim().isEmpty()) {
-            teacher = "Non renseigné";
+            teacher = getString(R.string.not_specified);
         }
 
         tvDetailTeacher.setText(teacher);
@@ -107,49 +106,58 @@ public class SubjectDetailsActivity extends AppCompatActivity {
         String description = subject.getDescription();
 
         if (description == null || description.trim().isEmpty()) {
-            description = "Aucune description";
+            description = getString(R.string.no_description);
         }
 
         tvDetailDescription.setText(description);
     }
 
-    // Confirmer la suppression
-
     private void confirmerSuppression() {
 
         AlertDialog dialog = new AlertDialog.Builder(this)
-                .setTitle("Supprimer cette matière ?")
-                .setMessage("Voulez-vous vraiment supprimer cette matière ? Cette action est irréversible.")
-                .setNegativeButton("Annuler", (dialogInterface, which) -> {
+                .setTitle(R.string.delete_subject_title)
+                .setMessage(R.string.delete_subject_message)
+                .setNegativeButton(R.string.cancel, (dialogInterface, which) -> {
                     dialogInterface.dismiss();
                 })
-                .setPositiveButton("Supprimer", (dialogInterface, which) -> {
+                .setPositiveButton(R.string.delete, (dialogInterface, which) -> {
+
                     boolean resultat = databaseHelper.supprimerMatiere(
-                            subjectId, userId
+                            subjectId,
+                            userId
                     );
 
                     if (resultat) {
-                        Toast.makeText(this,
-                                "Matière supprimée avec succès.",
-                                Toast.LENGTH_SHORT).show();
+                        Toast.makeText(
+                                this,
+                                R.string.subject_deleted,
+                                Toast.LENGTH_SHORT
+                        ).show();
+
                         finish();
+
                     } else {
-                        Toast.makeText(this,
-                                "Erreur lors de la suppression.",
-                                Toast.LENGTH_SHORT).show();
+                        Toast.makeText(
+                                this,
+                                R.string.subject_delete_error,
+                                Toast.LENGTH_SHORT
+                        ).show();
                     }
                 })
                 .create();
 
         dialog.setOnShowListener(dialogInterface -> {
 
-            dialog.getWindow().setBackgroundDrawableResource(
-                    R.drawable.bg_dialog_subject
-            );
+            if (dialog.getWindow() != null) {
+                dialog.getWindow().setBackgroundDrawableResource(
+                        R.drawable.bg_dialog_subject
+                );
+            }
 
-            // Couleur du titre
             int titleId = getResources().getIdentifier(
-                    "alertTitle", "id", "android"
+                    "alertTitle",
+                    "id",
+                    "android"
             );
 
             TextView title = dialog.findViewById(titleId);
@@ -159,9 +167,10 @@ public class SubjectDetailsActivity extends AppCompatActivity {
                 title.setTextSize(20);
             }
 
-            // Couleur du message
             int messageId = getResources().getIdentifier(
-                    "message", "id", "android"
+                    "message",
+                    "id",
+                    "android"
             );
 
             TextView message = dialog.findViewById(messageId);
@@ -171,39 +180,18 @@ public class SubjectDetailsActivity extends AppCompatActivity {
                 message.setTextSize(15);
             }
 
-            // Couleur des boutons
             dialog.getButton(AlertDialog.BUTTON_NEGATIVE)
                     .setTextColor(Color.parseColor("#1565C0"));
 
             dialog.getButton(AlertDialog.BUTTON_POSITIVE)
                     .setTextColor(Color.parseColor("#C62828"));
         });
+
         dialog.show();
     }
 
-    // Supprimer la matière
-    private void supprimerMatiere() {
-
-        boolean resultat = databaseHelper.supprimerMatiere(
-                subjectId,
-                userId
-        );
-
-        if (resultat) {
-            Toast.makeText(this,
-                    "Matière supprimée avec succès",
-                    Toast.LENGTH_SHORT).show();
-
-            finish();
-
-        } else {
-            Toast.makeText(this,
-                    "Erreur lors de la suppression",
-                    Toast.LENGTH_SHORT).show();
-        }
-    }
-
     private void modifierMatiere() {
+
         Intent intent = new Intent(
                 SubjectDetailsActivity.this,
                 AddSubjectActivity.class

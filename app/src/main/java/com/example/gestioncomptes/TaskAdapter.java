@@ -28,7 +28,8 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
     @Override
     public TaskViewHolder onCreateViewHolder(
             @NonNull ViewGroup parent,
-            int viewType) {
+            int viewType
+    ) {
 
         View view = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.item_task, parent, false);
@@ -39,7 +40,8 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
     @Override
     public void onBindViewHolder(
             @NonNull TaskViewHolder holder,
-            int position) {
+            int position
+    ) {
 
         Task task = tasks.get(position);
 
@@ -54,11 +56,24 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
             holder.tvDescription.setText(description);
         }
 
-        holder.tvDate.setText("Date limite : " + task.getDueDate());
-        holder.tvPriority.setText("Priorité : " + task.getPriority());
+        holder.tvDate.setText(
+                holder.itemView.getContext().getString(
+                        R.string.task_date_label,
+                        task.getDueDate()
+                )
+        );
+
+        holder.tvPriority.setText(
+                holder.itemView.getContext().getString(
+                        R.string.task_priority_label,
+                        task.getPriority()
+                )
+        );
+
         holder.tvStatus.setText(task.getStatus());
 
         holder.itemView.setOnClickListener(v -> {
+
             Intent intent = new Intent(
                     v.getContext(),
                     TaskDetailsActivity.class

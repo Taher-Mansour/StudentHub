@@ -53,7 +53,6 @@ public class HomeActivity extends AppCompatActivity {
     }
 
     private void initialiserComposants() {
-
         navHome = findViewById(R.id.navHome);
         navMatieres = findViewById(R.id.navMatieres);
         navTaches = findViewById(R.id.navTaches);
@@ -66,55 +65,56 @@ public class HomeActivity extends AppCompatActivity {
 
     private void configurerNavigation() {
 
-        navHome.setOnClickListener(v -> {
-            Toast.makeText(this,
-                    "Vous êtes déjà sur l'accueil",
-                    Toast.LENGTH_SHORT).show();
-        });
+        navHome.setOnClickListener(v ->
+                Toast.makeText(
+                        this,
+                        R.string.home_already_open,
+                        Toast.LENGTH_SHORT
+                ).show()
+        );
 
-        navMatieres.setOnClickListener(v -> {
-            Toast.makeText(this,
-                    "Section Mes matières",
-                    Toast.LENGTH_SHORT).show();
-        });
+        navMatieres.setOnClickListener(v ->
+                Toast.makeText(
+                        this,
+                        R.string.subjects_section,
+                        Toast.LENGTH_SHORT
+                ).show()
+        );
 
         navTaches.setOnClickListener(v -> {
-
             Intent intent = new Intent(
                     HomeActivity.this,
                     TasksActivity.class
             );
 
             intent.putExtra("USER_ID", userId);
-
             startActivity(intent);
         });
 
-        navProfil.setOnClickListener(v -> {
-            Toast.makeText(this,
-                    "Section Profil",
-                    Toast.LENGTH_SHORT).show();
-        });
+        navProfil.setOnClickListener(v ->
+                Toast.makeText(
+                        this,
+                        R.string.profile_section,
+                        Toast.LENGTH_SHORT
+                ).show()
+        );
 
         tvVoirMatieres.setOnClickListener(v -> {
-
             Intent intent = new Intent(
                     HomeActivity.this,
                     SubjectsActivity.class
             );
 
             intent.putExtra("USER_ID", userId);
-
             startActivity(intent);
         });
     }
 
     private void afficherMatieres() {
-
         llMatieresContainer.removeAllViews();
 
         if (userId == -1) {
-            afficherMessageVide("Utilisateur introuvable.");
+            afficherMessageVide(getString(R.string.user_not_found));
             return;
         }
 
@@ -122,14 +122,15 @@ public class HomeActivity extends AppCompatActivity {
                 databaseHelper.getSubjectsByUserId(userId);
 
         if (subjects.isEmpty()) {
-            afficherMessageVide("Aucune matière enregistrée.");
+            afficherMessageVide(
+                    getString(R.string.no_subjects_registered)
+            );
             return;
         }
 
         int nombreMatieres = Math.min(subjects.size(), 2);
 
         for (int i = 0; i < nombreMatieres; i++) {
-
             ajouterMatiere(subjects.get(i));
 
             if (i < nombreMatieres - 1) {
@@ -139,7 +140,6 @@ public class HomeActivity extends AppCompatActivity {
     }
 
     private void ajouterMatiere(Subject subject) {
-
         LinearLayout ligne = new LinearLayout(this);
 
         ligne.setLayoutParams(new LinearLayout.LayoutParams(
@@ -204,7 +204,6 @@ public class HomeActivity extends AppCompatActivity {
                 );
 
         detailsParams.topMargin = dp(4);
-
         tvDetails.setLayoutParams(detailsParams);
 
         String code = subject.getCode();
@@ -217,7 +216,6 @@ public class HomeActivity extends AppCompatActivity {
         }
 
         if (teacher != null && !teacher.trim().isEmpty()) {
-
             if (!details.isEmpty()) {
                 details += " • ";
             }
@@ -230,14 +228,12 @@ public class HomeActivity extends AppCompatActivity {
         tvDetails.setTextSize(12);
 
         informations.addView(tvDetails);
-
         ligne.addView(informations);
 
         llMatieresContainer.addView(ligne);
     }
 
     private void ajouterSeparateur() {
-
         View separateur = new View(this);
 
         LinearLayout.LayoutParams params =
@@ -257,7 +253,6 @@ public class HomeActivity extends AppCompatActivity {
     }
 
     private void afficherMessageVide(String message) {
-
         TextView tvMessage = new TextView(this);
 
         tvMessage.setLayoutParams(new LinearLayout.LayoutParams(
@@ -275,8 +270,8 @@ public class HomeActivity extends AppCompatActivity {
     }
 
     private int dp(int valeur) {
-
-        return (int) (valeur *
-                getResources().getDisplayMetrics().density + 0.5f);
+        return (int) (
+                valeur * getResources().getDisplayMetrics().density + 0.5f
+        );
     }
 }

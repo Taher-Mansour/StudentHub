@@ -19,7 +19,7 @@
             android:id="@+id/tvTaskTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Réviser Java"
+            android:text="@string/sample_java_task"
             android:textColor="#172B4D"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -29,7 +29,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:text="Préparer le contrôle"
+            android:text="@string/sample_task_description"
             android:textColor="#68778D"
             android:textSize="14sp" />
 
@@ -38,7 +38,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="Date limite : 2026-12-10"
+            android:text="@string/due_date"
             android:textColor="#1565C0"
             android:textSize="13sp" />
 
@@ -53,7 +53,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Priorité : Élevée"
+                android:text="@string/priority"
                 android:textColor="#D84315"
                 android:textStyle="bold" />
 

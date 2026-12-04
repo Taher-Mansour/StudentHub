@@ -14,7 +14,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Détails de la tâche"
+            android:text="@string/task_details_title"
             android:textColor="#172B4D"
             android:textSize="25sp"
             android:textStyle="bold"
@@ -23,7 +23,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Titre"
+            android:text="@string/title"
             android:textColor="#172B4D"
             android:textStyle="bold" />
 
@@ -31,14 +31,14 @@
             android:id="@+id/etTaskTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Titre de la tâche"
+            android:hint="@string/task_title_hint"
             android:inputType="textCapSentences"
             android:layout_marginBottom="16dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Description"
+            android:text="@string/description"
             android:textColor="#172B4D"
             android:textStyle="bold" />
 
@@ -46,7 +46,7 @@
             android:id="@+id/etTaskDescription"
             android:layout_width="match_parent"
             android:layout_height="110dp"
-            android:hint="Description"
+            android:hint="@string/task_description_hint"
             android:gravity="top"
             android:inputType="textMultiLine|textCapSentences"
             android:layout_marginBottom="16dp" />
@@ -54,7 +54,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Date limite"
+            android:text="@string/due_date"
             android:textColor="#172B4D"
             android:textStyle="bold" />
 
@@ -64,7 +64,7 @@
             android:layout_height="50dp"
             android:gravity="center_vertical"
             android:paddingStart="12dp"
-            android:text="Date limite"
+            android:text="@string/due_date"
             android:textColor="#172B4D"
             android:background="#FFFFFF"
             android:clickable="true"
@@ -74,7 +74,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Priorité"
+            android:text="@string/priority"
             android:textColor="#172B4D"
             android:textStyle="bold" />
 
@@ -87,7 +87,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Matière"
+            android:text="@string/subject"
             android:textColor="#172B4D"
             android:textStyle="bold" />
 
@@ -97,11 +97,10 @@
             android:layout_height="50dp"
             android:layout_marginBottom="24dp" />
 
-
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Statut"
+            android:text="@string/status"
             android:textColor="#172B4D"
             android:textStyle="bold" />
 
@@ -111,12 +110,11 @@
             android:layout_height="50dp"
             android:layout_marginBottom="24dp" />
 
-
         <Button
             android:id="@+id/btnUpdateTask"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Enregistrer les modifications"
+            android:text="@string/save_changes"
             android:textAllCaps="false"
             android:backgroundTint="#1565C0" />
 
@@ -124,7 +122,7 @@
             android:id="@+id/btnBackTask"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Retour"
+            android:text="@string/back"
             android:textAllCaps="false"
             android:backgroundTint="#68778D" />
 

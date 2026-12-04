@@ -19,24 +19,24 @@ public class SubjectAdapter
     private ArrayList<Subject> subjects;
     private final OnSubjectClickListener listener;
 
-    // Interface pour gérer le clic sur une matière
     public interface OnSubjectClickListener {
         void onSubjectClick(Subject subject);
     }
 
     public SubjectAdapter(
             ArrayList<Subject> subjects,
-            OnSubjectClickListener listener) {
-
-        this.subjects = subjects;
+            OnSubjectClickListener listener
+    ) {
+        this.subjects = subjects != null ? subjects : new ArrayList<>();
         this.listener = listener;
     }
 
     @NonNull
     @Override
     public SubjectViewHolder onCreateViewHolder(
-            @NonNull ViewGroup parent, int viewType) {
-
+            @NonNull ViewGroup parent,
+            int viewType
+    ) {
         View view = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.item_subject, parent, false);
 
@@ -45,8 +45,9 @@ public class SubjectAdapter
 
     @Override
     public void onBindViewHolder(
-            @NonNull SubjectViewHolder holder, int position) {
-
+            @NonNull SubjectViewHolder holder,
+            int position
+    ) {
         Subject subject = subjects.get(position);
 
         holder.tvSubjectName.setText(subject.getName());
@@ -75,7 +76,6 @@ public class SubjectAdapter
             );
         }
 
-        // Ouvrir les détails au clic sur la carte
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onSubjectClick(subject);
@@ -88,14 +88,16 @@ public class SubjectAdapter
         return subjects.size();
     }
 
-    // Actualiser la liste
     public void updateSubjects(ArrayList<Subject> newSubjects) {
         subjects.clear();
-        subjects.addAll(newSubjects);
+
+        if (newSubjects != null) {
+            subjects.addAll(newSubjects);
+        }
+
         notifyDataSetChanged();
     }
 
-    // ViewHolder
     static class SubjectViewHolder extends RecyclerView.ViewHolder {
 
         TextView tvSubjectName;

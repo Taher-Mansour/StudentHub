@@ -43,6 +43,18 @@ public class AddTaskActivity extends AppCompatActivity {
         databaseHelper = new DatabaseHelper(this);
 
         initialiserComposants();
+
+        if (userId == -1) {
+            Toast.makeText(
+                    this,
+                    R.string.user_not_found,
+                    Toast.LENGTH_SHORT
+            ).show();
+
+            finish();
+            return;
+        }
+
         configurerPriorites();
         chargerMatieres();
         configurerDate();
@@ -63,9 +75,9 @@ public class AddTaskActivity extends AppCompatActivity {
 
     private void configurerPriorites() {
         String[] priorities = {
-                "Faible",
-                "Moyenne",
-                "Élevée"
+                getString(R.string.priority_low),
+                getString(R.string.priority_medium),
+                getString(R.string.priority_high)
         };
 
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
@@ -107,7 +119,7 @@ public class AddTaskActivity extends AppCompatActivity {
 
             Toast.makeText(
                     this,
-                    "Ajoutez d'abord une matière.",
+                    R.string.add_subject_first,
                     Toast.LENGTH_LONG
             ).show();
         }
@@ -128,7 +140,7 @@ public class AddTaskActivity extends AppCompatActivity {
                 this,
                 (view, selectedYear, selectedMonth, selectedDay) -> {
                     dueDate = String.format(
-                            Locale.getDefault(),
+                            Locale.ROOT,
                             "%04d-%02d-%02d",
                             selectedYear,
                             selectedMonth + 1,
@@ -160,29 +172,37 @@ public class AddTaskActivity extends AppCompatActivity {
         String description = etDescription.getText().toString().trim();
 
         if (userId == -1) {
-            Toast.makeText(this,
-                    "Utilisateur introuvable.",
-                    Toast.LENGTH_SHORT).show();
+            Toast.makeText(
+                    this,
+                    R.string.user_not_found,
+                    Toast.LENGTH_SHORT
+            ).show();
             return;
         }
 
         if (title.isEmpty()) {
-            etTitle.setError("Veuillez saisir un titre");
+            etTitle.setError(
+                    getString(R.string.task_title_required)
+            );
             etTitle.requestFocus();
             return;
         }
 
         if (dueDate.isEmpty()) {
-            Toast.makeText(this,
-                    "Veuillez sélectionner une date limite.",
-                    Toast.LENGTH_SHORT).show();
+            Toast.makeText(
+                    this,
+                    R.string.task_date_required,
+                    Toast.LENGTH_SHORT
+            ).show();
             return;
         }
 
         if (subjects == null || subjects.isEmpty()) {
-            Toast.makeText(this,
-                    "Aucune matière disponible.",
-                    Toast.LENGTH_SHORT).show();
+            Toast.makeText(
+                    this,
+                    R.string.no_subject_available,
+                    Toast.LENGTH_SHORT
+            ).show();
             return;
         }
 
@@ -198,22 +218,26 @@ public class AddTaskActivity extends AppCompatActivity {
         task.setDescription(description);
         task.setDueDate(dueDate);
         task.setPriority(priority);
-        task.setStatus("À faire");
+        task.setStatus(getString(R.string.status_todo));
         task.setSubjectId(selectedSubject.getId());
         task.setUserId(userId);
 
         boolean success = databaseHelper.ajouterTache(task);
 
         if (success) {
-            Toast.makeText(this,
-                    "Tâche ajoutée avec succès !",
-                    Toast.LENGTH_SHORT).show();
+            Toast.makeText(
+                    this,
+                    R.string.task_added,
+                    Toast.LENGTH_SHORT
+            ).show();
 
             finish();
         } else {
-            Toast.makeText(this,
-                    "Erreur lors de l'ajout de la tâche.",
-                    Toast.LENGTH_SHORT).show();
+            Toast.makeText(
+                    this,
+                    R.string.task_add_error,
+                    Toast.LENGTH_SHORT
+            ).show();
         }
     }
 }

@@ -1,3 +1,4 @@
+
 package com.example.gestioncomptes;
 
 import android.os.Bundle;
@@ -37,8 +38,12 @@ public class AddSubjectActivity extends AppCompatActivity {
         recupererParametres();
 
         if (userId == -1) {
-            Toast.makeText(this, "Utilisateur introuvable",
-                    Toast.LENGTH_SHORT).show();
+            Toast.makeText(
+                    this,
+                    R.string.user_not_found,
+                    Toast.LENGTH_SHORT
+            ).show();
+
             finish();
             return;
         }
@@ -64,25 +69,35 @@ public class AddSubjectActivity extends AppCompatActivity {
         if (getIntent().hasExtra(EXTRA_SUBJECT_ID)) {
             subjectId = getIntent().getIntExtra(EXTRA_SUBJECT_ID, -1);
             modeModification = true;
-            btnSaveSubject.setText("Enregistrer les modifications");
+
+            btnSaveSubject.setText(R.string.save_changes);
         }
     }
 
     private void chargerMatiere() {
         if (subjectId == -1) {
-            Toast.makeText(this, "Identifiant de matière invalide",
-                    Toast.LENGTH_SHORT).show();
+            Toast.makeText(
+                    this,
+                    R.string.subject_invalid_id,
+                    Toast.LENGTH_SHORT
+            ).show();
+
             finish();
             return;
         }
 
         Subject subject = databaseHelper.getSubjectByIdAndUserId(
-                subjectId, userId
+                subjectId,
+                userId
         );
 
         if (subject == null) {
-            Toast.makeText(this, "Matière introuvable",
-                    Toast.LENGTH_SHORT).show();
+            Toast.makeText(
+                    this,
+                    R.string.subject_not_found,
+                    Toast.LENGTH_SHORT
+            ).show();
+
             finish();
             return;
         }
@@ -100,13 +115,17 @@ public class AddSubjectActivity extends AppCompatActivity {
         String description = etSubjectDescription.getText().toString().trim();
 
         if (name.isEmpty()) {
-            etSubjectName.setError("Le nom de la matière est obligatoire");
+            etSubjectName.setError(
+                    getString(R.string.subject_name_required)
+            );
             etSubjectName.requestFocus();
             return;
         }
 
         if (code.isEmpty()) {
-            etSubjectCode.setError("Le code de la matière est obligatoire");
+            etSubjectCode.setError(
+                    getString(R.string.subject_code_required)
+            );
             etSubjectCode.requestFocus();
             return;
         }
@@ -125,24 +144,38 @@ public class AddSubjectActivity extends AppCompatActivity {
             boolean resultat = databaseHelper.modifierMatiere(subject);
 
             if (resultat) {
-                Toast.makeText(this, "Matière modifiée avec succès.",
-                        Toast.LENGTH_SHORT).show();
+                Toast.makeText(
+                        this,
+                        R.string.subject_updated,
+                        Toast.LENGTH_SHORT
+                ).show();
+
                 finish();
             } else {
-                Toast.makeText(this, "Erreur lors de la modification.",
-                        Toast.LENGTH_SHORT).show();
+                Toast.makeText(
+                        this,
+                        R.string.subject_update_error,
+                        Toast.LENGTH_SHORT
+                ).show();
             }
 
         } else {
             boolean resultat = databaseHelper.ajouterMatiere(subject);
 
             if (resultat) {
-                Toast.makeText(this, "Matière ajoutée avec succès.",
-                        Toast.LENGTH_SHORT).show();
+                Toast.makeText(
+                        this,
+                        R.string.subject_added,
+                        Toast.LENGTH_SHORT
+                ).show();
+
                 finish();
             } else {
-                Toast.makeText(this, "Erreur lors de l'ajout.",
-                        Toast.LENGTH_SHORT).show();
+                Toast.makeText(
+                        this,
+                        R.string.subject_add_error,
+                        Toast.LENGTH_SHORT
+                ).show();
             }
         }
     }

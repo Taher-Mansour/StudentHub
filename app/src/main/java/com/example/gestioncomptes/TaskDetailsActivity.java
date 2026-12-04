@@ -21,14 +21,16 @@ import java.util.Locale;
 
 public class TaskDetailsActivity extends AppCompatActivity {
 
-    private EditText etTaskTitle, etTaskDescription;
+    private EditText etTaskTitle;
+    private EditText etTaskDescription;
     private TextView tvTaskDueDate;
 
     private Spinner spTaskPriority;
     private Spinner spTaskSubject;
     private Spinner spTaskStatus;
 
-    private Button btnUpdateTask, btnBackTask;
+    private Button btnUpdateTask;
+    private Button btnBackTask;
 
     private DatabaseHelper databaseHelper;
 
@@ -52,9 +54,12 @@ public class TaskDetailsActivity extends AppCompatActivity {
         initialiserComposants();
 
         if (userId == -1 || taskId == -1) {
-            Toast.makeText(this,
-                    "Informations de la tâche invalides.",
-                    Toast.LENGTH_SHORT).show();
+            Toast.makeText(
+                    this,
+                    R.string.invalid_task_information,
+                    Toast.LENGTH_SHORT
+            ).show();
+
             finish();
             return;
         }
@@ -89,9 +94,9 @@ public class TaskDetailsActivity extends AppCompatActivity {
     private void chargerPriorites() {
 
         String[] priorities = {
-                "Faible",
-                "Moyenne",
-                "Élevée"
+                getString(R.string.priority_low),
+                getString(R.string.priority_medium),
+                getString(R.string.priority_high)
         };
 
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
@@ -110,9 +115,9 @@ public class TaskDetailsActivity extends AppCompatActivity {
     private void chargerStatuts() {
 
         String[] statuts = {
-                "À faire",
-                "En cours",
-                "Terminée"
+                getString(R.string.status_todo),
+                getString(R.string.status_in_progress),
+                getString(R.string.status_completed)
         };
 
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
@@ -156,9 +161,12 @@ public class TaskDetailsActivity extends AppCompatActivity {
         task = databaseHelper.getTaskByIdAndUserId(taskId, userId);
 
         if (task == null) {
-            Toast.makeText(this,
-                    "Tâche introuvable.",
-                    Toast.LENGTH_SHORT).show();
+            Toast.makeText(
+                    this,
+                    R.string.task_not_found,
+                    Toast.LENGTH_SHORT
+            ).show();
+
             finish();
             return;
         }
@@ -212,7 +220,6 @@ public class TaskDetailsActivity extends AppCompatActivity {
     }
 
     private void configurerDate() {
-
         tvTaskDueDate.setOnClickListener(v -> afficherDatePicker());
     }
 
@@ -238,7 +245,7 @@ public class TaskDetailsActivity extends AppCompatActivity {
                 (view, year, month, day) -> {
 
                     dueDate = String.format(
-                            Locale.getDefault(),
+                            Locale.ROOT,
                             "%04d-%02d-%02d",
                             year,
                             month + 1,
@@ -270,22 +277,26 @@ public class TaskDetailsActivity extends AppCompatActivity {
                 etTaskDescription.getText().toString().trim();
 
         if (title.isEmpty()) {
-            etTaskTitle.setError("Le titre est obligatoire");
+            etTaskTitle.setError(getString(R.string.task_title_required));
             etTaskTitle.requestFocus();
             return;
         }
 
         if (dueDate == null || dueDate.isEmpty()) {
-            Toast.makeText(this,
-                    "Veuillez sélectionner une date.",
-                    Toast.LENGTH_SHORT).show();
+            Toast.makeText(
+                    this,
+                    R.string.select_date,
+                    Toast.LENGTH_SHORT
+            ).show();
             return;
         }
 
         if (subjects == null || subjects.isEmpty()) {
-            Toast.makeText(this,
-                    "Aucune matière disponible.",
-                    Toast.LENGTH_SHORT).show();
+            Toast.makeText(
+                    this,
+                    R.string.no_subjects_available,
+                    Toast.LENGTH_SHORT
+            ).show();
             return;
         }
 
@@ -294,9 +305,13 @@ public class TaskDetailsActivity extends AppCompatActivity {
 
         if (selectedSubjectPosition < 0 ||
                 selectedSubjectPosition >= subjects.size()) {
-            Toast.makeText(this,
-                    "Veuillez sélectionner une matière.",
-                    Toast.LENGTH_SHORT).show();
+
+            Toast.makeText(
+                    this,
+                    R.string.select_subject,
+                    Toast.LENGTH_SHORT
+            ).show();
+
             return;
         }
 
@@ -320,17 +335,21 @@ public class TaskDetailsActivity extends AppCompatActivity {
 
         if (success) {
 
-            Toast.makeText(this,
-                    "Tâche modifiée avec succès !",
-                    Toast.LENGTH_SHORT).show();
+            Toast.makeText(
+                    this,
+                    R.string.task_updated,
+                    Toast.LENGTH_SHORT
+            ).show();
 
             finish();
 
         } else {
 
-            Toast.makeText(this,
-                    "Erreur lors de la modification.",
-                    Toast.LENGTH_SHORT).show();
+            Toast.makeText(
+                    this,
+                    R.string.task_update_error,
+                    Toast.LENGTH_SHORT
+            ).show();
         }
     }
 }

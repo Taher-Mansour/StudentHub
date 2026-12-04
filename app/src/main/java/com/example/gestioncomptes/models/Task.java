@@ -11,6 +11,8 @@ public class Task {
     private int subjectId;
     private int userId;
 
+    public Task(){}
+
     public Task(int id, String title, String description,
                 String dueDate, String priority, String status,
                 int subjectId, int userId) {

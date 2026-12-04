@@ -30,7 +30,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Informations sur la matière"
+                android:text="@string/subject_information_subtitle"
                 android:textColor="#68778D"
                 android:textSize="13sp" />
 
@@ -49,7 +49,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="DÉTAILS DE LA MATIÈRE"
+                android:text="@string/subject_details_label"
                 android:textColor="#DCEBFF"
                 android:textSize="12sp"
                 android:textStyle="bold"
@@ -60,7 +60,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="Nom de la matière"
+                android:text="@string/subject_name_placeholder"
                 android:textColor="#FFFFFF"
                 android:textSize="23sp"
                 android:textStyle="bold"
@@ -83,7 +83,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
             android:layout_marginBottom="13dp"
-            android:text="Informations générales"
+            android:text="@string/general_information"
             android:textColor="#172B4D"
             android:textSize="19sp"
             android:textStyle="bold" />
@@ -97,11 +97,10 @@
             android:elevation="2dp"
             android:padding="18dp">
 
-            <!-- Enseignant -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Enseignant"
+                android:text="@string/teacher"
                 android:textColor="#68778D"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -111,7 +110,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="7dp"
-                android:text="Nom de l'enseignant"
+                android:text="@string/subject_teacher_hint"
                 android:textColor="#172B4D"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -122,11 +121,10 @@
                 android:layout_marginVertical="17dp"
                 android:background="#E8EDF5" />
 
-            <!-- Description -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Description"
+                android:text="@string/description"
                 android:textColor="#68778D"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -136,7 +134,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="9dp"
-                android:text="Description de la matière"
+                android:text="@string/subject_description_hint"
                 android:textColor="#172B4D"
                 android:textSize="15sp"
                 android:lineSpacingExtra="4dp" />
@@ -149,12 +147,11 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
             android:layout_marginBottom="13dp"
-            android:text="Gestion de la matière"
+            android:text="@string/subject_management"
             android:textColor="#172B4D"
             android:textSize="19sp"
             android:textStyle="bold" />
 
-        <!-- Bouton Modifier -->
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnEditSubject"
             android:layout_width="match_parent"
@@ -162,13 +159,12 @@
             android:background="@drawable/bg_login_button"
             android:backgroundTint="@null"
             android:stateListAnimator="@null"
-            android:text="Modifier la matière"
+            android:text="@string/edit_subject"
             android:textAllCaps="false"
             android:textColor="#FFFFFF"
             android:textSize="15sp"
             android:textStyle="bold" />
 
-        <!-- Bouton Supprimer -->
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnDeleteSubject"
             android:layout_width="match_parent"
@@ -176,19 +172,19 @@
             android:layout_marginTop="12dp"
             android:backgroundTint="#FCE8E8"
             android:stateListAnimator="@null"
-            android:text="Supprimer la matière"
+            android:text="@string/delete_subject"
             android:textAllCaps="false"
             android:textColor="#C62828"
             android:textSize="15sp"
             android:textStyle="bold" />
 
-        <!-- Espacement inférieur -->
+        <!-- Pied de page -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="22dp"
             android:gravity="center"
-            android:text="StudentHub • Espace étudiant"
+            android:text="@string/student_footer"
             android:textColor="#8A98AB"
             android:textSize="11sp" />
 

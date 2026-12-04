@@ -54,7 +54,7 @@ public class TasksActivity extends AppCompatActivity {
         if (userId == -1) {
             rvTasks.setVisibility(View.GONE);
             tvEmptyTasks.setVisibility(View.VISIBLE);
-            tvEmptyTasks.setText("Utilisateur introuvable.");
+            tvEmptyTasks.setText(R.string.user_not_found);
             return;
         }
 
@@ -62,10 +62,13 @@ public class TasksActivity extends AppCompatActivity {
                 databaseHelper.getTasksByUserId(userId);
 
         if (tasks.isEmpty()) {
+
             rvTasks.setVisibility(View.GONE);
             tvEmptyTasks.setVisibility(View.VISIBLE);
-            tvEmptyTasks.setText("Aucune tâche enregistrée.");
+            tvEmptyTasks.setText(R.string.no_tasks_registered);
+
         } else {
+
             rvTasks.setVisibility(View.VISIBLE);
             tvEmptyTasks.setVisibility(View.GONE);
 

@@ -10,7 +10,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Mes tâches"
+        android:text="@string/my_tasks_title"
         android:textColor="#172B4D"
         android:textSize="25sp"
         android:textStyle="bold"
@@ -20,7 +20,7 @@
         android:id="@+id/tvEmptyTasks"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Aucune tâche enregistrée."
+        android:text="@string/tasks_empty"
         android:textColor="#68778D"
         android:textSize="15sp"
         android:gravity="center"
