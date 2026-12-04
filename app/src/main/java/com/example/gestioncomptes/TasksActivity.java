@@ -69,7 +69,7 @@ public class TasksActivity extends AppCompatActivity {
             rvTasks.setVisibility(View.VISIBLE);
             tvEmptyTasks.setVisibility(View.GONE);
 
-            taskAdapter = new TaskAdapter(tasks);
+            taskAdapter = new TaskAdapter(tasks, userId);
             rvTasks.setAdapter(taskAdapter);
         }
     }

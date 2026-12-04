@@ -1,0 +1,246 @@
+
+package com.example.gestioncomptes;
+
+import android.app.DatePickerDialog;
+import android.os.Bundle;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Spinner;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.gestioncomptes.models.Subject;
+import com.example.gestioncomptes.models.Task;
+
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Locale;
+
+public class TaskDetailsActivity extends AppCompatActivity {
+
+    private EditText etTaskTitle, etTaskDescription;
+    private TextView tvTaskDueDate;
+    private Spinner spTaskPriority, spTaskSubject;
+    private Button btnUpdateTask, btnBackTask;
+
+    private DatabaseHelper databaseHelper;
+
+    private int userId;
+    private int taskId;
+    private String dueDate;
+
+    private Task task;
+    private ArrayList<Subject> subjects;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_task_details);
+
+        userId = getIntent().getIntExtra("USER_ID", -1);
+        taskId = getIntent().getIntExtra("TASK_ID", -1);
+
+        databaseHelper = new DatabaseHelper(this);
+
+        initialiserComposants();
+
+        if (userId == -1 || taskId == -1) {
+            Toast.makeText(this,
+                    "Informations de la tâche invalides.",
+                    Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
+
+        chargerPriorites();
+        chargerMatieres();
+        chargerTache();
+        configurerDate();
+        configurerBoutons();
+    }
+
+    private void initialiserComposants() {
+        etTaskTitle = findViewById(R.id.etTaskTitle);
+        etTaskDescription = findViewById(R.id.etTaskDescription);
+        tvTaskDueDate = findViewById(R.id.tvTaskDueDate);
+
+        spTaskPriority = findViewById(R.id.spTaskPriority);
+        spTaskSubject = findViewById(R.id.spTaskSubject);
+
+        btnUpdateTask = findViewById(R.id.btnUpdateTask);
+        btnBackTask = findViewById(R.id.btnBackTask);
+    }
+
+    private void chargerPriorites() {
+        String[] priorities = {"Faible", "Moyenne", "Élevée"};
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_spinner_item,
+                priorities
+        );
+
+        adapter.setDropDownViewResource(
+                android.R.layout.simple_spinner_dropdown_item
+        );
+
+        spTaskPriority.setAdapter(adapter);
+    }
+
+    private void chargerMatieres() {
+        subjects = databaseHelper.getSubjectsByUserId(userId);
+
+        ArrayList<String> noms = new ArrayList<>();
+
+        for (Subject subject : subjects) {
+            noms.add(subject.getName());
+        }
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_spinner_item,
+                noms
+        );
+
+        adapter.setDropDownViewResource(
+                android.R.layout.simple_spinner_dropdown_item
+        );
+
+        spTaskSubject.setAdapter(adapter);
+    }
+
+    private void chargerTache() {
+        task = databaseHelper.getTaskByIdAndUserId(taskId, userId);
+
+        if (task == null) {
+            Toast.makeText(this,
+                    "Tâche introuvable.",
+                    Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
+
+        etTaskTitle.setText(task.getTitle());
+        etTaskDescription.setText(task.getDescription());
+
+        dueDate = task.getDueDate();
+        tvTaskDueDate.setText(dueDate);
+
+        selectionnerPriorite(task.getPriority());
+        selectionnerMatiere(task.getSubjectId());
+    }
+
+    private void selectionnerPriorite(String priority) {
+        for (int i = 0; i < spTaskPriority.getCount(); i++) {
+            if (spTaskPriority.getItemAtPosition(i)
+                    .toString().equals(priority)) {
+                spTaskPriority.setSelection(i);
+                return;
+            }
+        }
+    }
+
+    private void selectionnerMatiere(int subjectId) {
+        for (int i = 0; i < subjects.size(); i++) {
+            if (subjects.get(i).getId() == subjectId) {
+                spTaskSubject.setSelection(i);
+                return;
+            }
+        }
+    }
+
+    private void configurerDate() {
+        tvTaskDueDate.setOnClickListener(v -> afficherDatePicker());
+    }
+
+    private void afficherDatePicker() {
+        Calendar calendar = Calendar.getInstance();
+
+        try {
+            String[] parts = dueDate.split("-");
+            calendar.set(
+                    Integer.parseInt(parts[0]),
+                    Integer.parseInt(parts[1]) - 1,
+                    Integer.parseInt(parts[2])
+            );
+        } catch (Exception ignored) {
+            // Utiliser la date actuelle si la date est invalide.
+        }
+
+        DatePickerDialog dialog = new DatePickerDialog(
+                this,
+                (view, year, month, day) -> {
+                    dueDate = String.format(
+                            Locale.getDefault(),
+                            "%04d-%02d-%02d",
+                            year,
+                            month + 1,
+                            day
+                    );
+
+                    tvTaskDueDate.setText(dueDate);
+                },
+                calendar.get(Calendar.YEAR),
+                calendar.get(Calendar.MONTH),
+                calendar.get(Calendar.DAY_OF_MONTH)
+        );
+
+        dialog.show();
+    }
+
+    private void configurerBoutons() {
+        btnUpdateTask.setOnClickListener(v -> modifierTache());
+        btnBackTask.setOnClickListener(v -> finish());
+    }
+
+    private void modifierTache() {
+        String title = etTaskTitle.getText().toString().trim();
+        String description =
+                etTaskDescription.getText().toString().trim();
+
+        if (title.isEmpty()) {
+            etTaskTitle.setError("Le titre est obligatoire");
+            etTaskTitle.requestFocus();
+            return;
+        }
+
+        if (dueDate == null || dueDate.isEmpty()) {
+            Toast.makeText(this,
+                    "Veuillez sélectionner une date.",
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (subjects.isEmpty()) {
+            Toast.makeText(this,
+                    "Aucune matière disponible.",
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        Subject subject =
+                subjects.get(spTaskSubject.getSelectedItemPosition());
+
+        task.setTitle(title);
+        task.setDescription(description);
+        task.setDueDate(dueDate);
+        task.setPriority(spTaskPriority.getSelectedItem().toString());
+        task.setSubjectId(subject.getId());
+
+        boolean success = databaseHelper.modifierTache(task);
+
+        if (success) {
+            Toast.makeText(this,
+                    "Tâche modifiée avec succès !",
+                    Toast.LENGTH_SHORT).show();
+            finish();
+        } else {
+            Toast.makeText(this,
+                    "Erreur lors de la modification.",
+                    Toast.LENGTH_SHORT).show();
+        }
+    }
+}

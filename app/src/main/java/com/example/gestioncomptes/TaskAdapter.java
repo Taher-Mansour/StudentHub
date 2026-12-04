@@ -1,6 +1,7 @@
 
 package com.example.gestioncomptes;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -16,9 +17,11 @@ import java.util.ArrayList;
 public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder> {
 
     private final ArrayList<Task> tasks;
+    private final int userId;
 
-    public TaskAdapter(ArrayList<Task> tasks) {
+    public TaskAdapter(ArrayList<Task> tasks, int userId) {
         this.tasks = tasks;
+        this.userId = userId;
     }
 
     @NonNull
@@ -54,6 +57,18 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
         holder.tvDate.setText("Date limite : " + task.getDueDate());
         holder.tvPriority.setText("Priorité : " + task.getPriority());
         holder.tvStatus.setText(task.getStatus());
+
+        holder.itemView.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    v.getContext(),
+                    TaskDetailsActivity.class
+            );
+
+            intent.putExtra("TASK_ID", task.getId());
+            intent.putExtra("USER_ID", userId);
+
+            v.getContext().startActivity(intent);
+        });
     }
 
     @Override
