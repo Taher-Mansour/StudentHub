@@ -233,4 +233,10 @@
 
     <string name="no_subjects_available">Aucune matière disponible.</string>
 
+    <string name="delete_task_title">Supprimer cette tâche ?</string>
+    <string name="delete_task_message">Voulez-vous vraiment supprimer cette tâche ? Cette action est irréversible.</string>
+    <string name="task_deleted">Tâche supprimée avec succès.</string>
+    <string name="task_delete_error">Erreur lors de la suppression.</string>
+    <string name="add_task">+ Ajouter une tâche</string>
+
 </resources>

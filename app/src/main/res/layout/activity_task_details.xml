@@ -119,11 +119,21 @@
             android:backgroundTint="#1565C0" />
 
         <Button
+            android:id="@+id/btnDeleteTask"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/delete"
+            android:textAllCaps="false"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="#C62828" />
+
+        <Button
             android:id="@+id/btnBackTask"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/back"
             android:textAllCaps="false"
+            android:layout_marginTop="8dp"
             android:backgroundTint="#68778D" />
 
     </LinearLayout>

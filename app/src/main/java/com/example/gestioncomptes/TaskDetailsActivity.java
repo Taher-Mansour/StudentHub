@@ -1,7 +1,9 @@
 
 package com.example.gestioncomptes;
 
+import android.app.AlertDialog;
 import android.app.DatePickerDialog;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -30,6 +32,7 @@ public class TaskDetailsActivity extends AppCompatActivity {
     private Spinner spTaskStatus;
 
     private Button btnUpdateTask;
+    private Button btnDeleteTask;
     private Button btnBackTask;
 
     private DatabaseHelper databaseHelper;
@@ -46,12 +49,12 @@ public class TaskDetailsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_task_details);
 
+        initialiserComposants();
+
         userId = getIntent().getIntExtra("USER_ID", -1);
         taskId = getIntent().getIntExtra("TASK_ID", -1);
 
         databaseHelper = new DatabaseHelper(this);
-
-        initialiserComposants();
 
         if (userId == -1 || taskId == -1) {
             Toast.makeText(
@@ -88,6 +91,7 @@ public class TaskDetailsActivity extends AppCompatActivity {
         spTaskStatus = findViewById(R.id.spTaskStatus);
 
         btnUpdateTask = findViewById(R.id.btnUpdateTask);
+        btnDeleteTask = findViewById(R.id.btnDeleteTask);
         btnBackTask = findViewById(R.id.btnBackTask);
     }
 
@@ -266,7 +270,89 @@ public class TaskDetailsActivity extends AppCompatActivity {
 
         btnUpdateTask.setOnClickListener(v -> modifierTache());
 
+        btnDeleteTask.setOnClickListener(v -> confirmerSuppression());
+
         btnBackTask.setOnClickListener(v -> finish());
+    }
+
+    private void confirmerSuppression() {
+
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle(R.string.delete_task_title)
+                .setMessage(R.string.delete_task_message)
+                .setNegativeButton(R.string.cancel, (dialogInterface, which) -> {
+                    dialogInterface.dismiss();
+                })
+                .setPositiveButton(R.string.delete, (dialogInterface, which) -> {
+
+                    boolean resultat = databaseHelper.supprimerTache(
+                            taskId,
+                            userId
+                    );
+
+                    if (resultat) {
+
+                        Toast.makeText(
+                                this,
+                                R.string.task_deleted,
+                                Toast.LENGTH_SHORT
+                        ).show();
+
+                        finish();
+
+                    } else {
+
+                        Toast.makeText(
+                                this,
+                                R.string.task_delete_error,
+                                Toast.LENGTH_SHORT
+                        ).show();
+                    }
+                })
+                .create();
+
+        dialog.setOnShowListener(dialogInterface -> {
+
+            if (dialog.getWindow() != null) {
+                dialog.getWindow().setBackgroundDrawableResource(
+                        R.drawable.bg_dialog_subject
+                );
+            }
+
+            int titleId = getResources().getIdentifier(
+                    "alertTitle",
+                    "id",
+                    "android"
+            );
+
+            TextView title = dialog.findViewById(titleId);
+
+            if (title != null) {
+                title.setTextColor(Color.parseColor("#102A43"));
+                title.setTextSize(20);
+            }
+
+            int messageId = getResources().getIdentifier(
+                    "message",
+                    "id",
+                    "android"
+            );
+
+            TextView message = dialog.findViewById(messageId);
+
+            if (message != null) {
+                message.setTextColor(Color.parseColor("#64748B"));
+                message.setTextSize(15);
+            }
+
+            dialog.getButton(AlertDialog.BUTTON_NEGATIVE)
+                    .setTextColor(Color.parseColor("#1565C0"));
+
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                    .setTextColor(Color.parseColor("#C62828"));
+        });
+
+        dialog.show();
     }
 
     private void modifierTache() {

@@ -232,4 +232,10 @@
     <string name="status_in_progress">In progress</string>
     <string name="status_completed">Completed</string>
     <string name="no_subjects_available">No subjects available.</string>
+
+    <string name="delete_task_title">Delete this task?</string>
+    <string name="delete_task_message">Are you sure you want to delete this task? This action cannot be undone.</string>
+    <string name="task_deleted">Task deleted successfully.</string>
+    <string name="task_delete_error">Error while deleting the task.</string>
+    <string name="add_task">+ Add a task</string>
 </resources>
