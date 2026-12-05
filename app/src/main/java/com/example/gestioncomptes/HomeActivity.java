@@ -25,22 +25,15 @@ import java.util.Locale;
 
 public class HomeActivity extends AppCompatActivity {
 
-    private TextView navHome;
-    private TextView navMatieres;
-    private TextView navTaches;
-    private TextView navProfil;
-    private TextView navArchives;
 
     private TextView tvVoirMatieres;
     private TextView tvVoirTaches;
-    private TextView tvVoirEcheances;
 
     private TextView tvNombreMatieres;
     private TextView tvTachesRestantes;
 
     private LinearLayout llMatieresContainer;
     private LinearLayout llTachesContainer;
-    private LinearLayout llEcheancesContainer;
 
     private DatabaseHelper databaseHelper;
     private int userId;
@@ -71,50 +64,21 @@ public class HomeActivity extends AppCompatActivity {
 
     private void initialiserComposants() {
 
-        navHome = findViewById(R.id.navHome);
-        navMatieres = findViewById(R.id.navMatieres);
-        navTaches = findViewById(R.id.navTaches);
-        navProfil = findViewById(R.id.navProfil);
-        navArchives = findViewById(R.id.navArchives);
 
         tvVoirMatieres = findViewById(R.id.tvVoirMatieres);
         tvVoirTaches = findViewById(R.id.tvVoirTaches);
-        tvVoirEcheances = findViewById(R.id.tvVoirEcheances);
 
         tvNombreMatieres = findViewById(R.id.tvNombreMatieres);
         tvTachesRestantes = findViewById(R.id.tvTachesRestantes);
 
         llMatieresContainer = findViewById(R.id.llMatieresContainer);
         llTachesContainer = findViewById(R.id.llTachesContainer);
-        llEcheancesContainer = findViewById(R.id.llEcheancesContainer);
     }
 
     private void configurerNavigation() {
-
-        navHome.setOnClickListener(v ->
-                Toast.makeText(
-                        this,
-                        R.string.home_already_open,
-                        Toast.LENGTH_SHORT
-                ).show()
-        );
-
-        navMatieres.setOnClickListener(v -> ouvrirMatieres());
-        navTaches.setOnClickListener(v -> ouvrirTaches());
-
-        navProfil.setOnClickListener(v ->
-                Toast.makeText(
-                        this,
-                        R.string.profile_section,
-                        Toast.LENGTH_SHORT
-                ).show()
-        );
-
-        navArchives.setOnClickListener(v -> ouvrirArchives());
-
+        BottomNavigation.configure(this, BottomNavigation.TAB_HOME);
         tvVoirMatieres.setOnClickListener(v -> ouvrirMatieres());
         tvVoirTaches.setOnClickListener(v -> ouvrirTaches());
-        tvVoirEcheances.setOnClickListener(v -> ouvrirTaches());
     }
 
     private void ouvrirMatieres() {
@@ -168,9 +132,6 @@ public class HomeActivity extends AppCompatActivity {
             afficherMessageVide(llTachesContainer,
                     getString(R.string.user_not_found));
 
-            afficherMessageVide(llEcheancesContainer,
-                    getString(R.string.user_not_found));
-
             tvNombreMatieres.setText("0");
             tvTachesRestantes.setText("0");
             return;
@@ -193,7 +154,6 @@ public class HomeActivity extends AppCompatActivity {
         afficherStatistiques(subjects, tasks);
         afficherMatieres(subjects);
         afficherTaches(tasks);
-        afficherEcheances(tasks);
     }
 
     // ---------------- STATISTIQUES ----------------
@@ -263,7 +223,7 @@ public class HomeActivity extends AppCompatActivity {
 
         tvInitiale.setGravity(Gravity.CENTER);
         tvInitiale.setBackgroundResource(R.drawable.bg_home_icon);
-        tvInitiale.setTextColor(Color.parseColor("#1565C0"));
+        tvInitiale.setTextColor(getColor(R.color.brand_primary));
         tvInitiale.setTextSize(18);
         tvInitiale.setTypeface(null, Typeface.BOLD);
 
@@ -293,7 +253,7 @@ public class HomeActivity extends AppCompatActivity {
 
         TextView tvNom = new TextView(this);
         tvNom.setText(nom != null ? nom : "");
-        tvNom.setTextColor(Color.parseColor("#172B4D"));
+        tvNom.setTextColor(getColor(R.color.text_primary));
         tvNom.setTextSize(15);
         tvNom.setTypeface(null, Typeface.BOLD);
 
@@ -331,7 +291,7 @@ public class HomeActivity extends AppCompatActivity {
 
             tvDetails.setLayoutParams(params);
             tvDetails.setText(details.toString());
-            tvDetails.setTextColor(Color.parseColor("#68778D"));
+            tvDetails.setTextColor(getColor(R.color.text_secondary));
             tvDetails.setTextSize(12);
 
             informations.addView(tvDetails);
@@ -354,6 +314,15 @@ public class HomeActivity extends AppCompatActivity {
                 tachesActives.add(task);
             }
         }
+
+        Collections.sort(tachesActives, (premiere, deuxieme) -> {
+            Date date1 = convertirDate(premiere.getDueDate());
+            Date date2 = convertirDate(deuxieme.getDueDate());
+            if (date1 == null && date2 == null) return 0;
+            if (date1 == null) return 1;
+            if (date2 == null) return -1;
+            return date1.compareTo(date2);
+        });
 
         if (tachesActives.isEmpty()) {
             afficherMessageVide(
@@ -393,14 +362,41 @@ public class HomeActivity extends AppCompatActivity {
         ligne.setGravity(Gravity.CENTER_VERTICAL);
         ligne.setOrientation(LinearLayout.HORIZONTAL);
 
-        View point = new View(this);
+        Date dateLimite = convertirDate(task.getDueDate());
+        if (dateLimite != null) {
+            LinearLayout blocDate = new LinearLayout(this);
+            blocDate.setLayoutParams(
+                    new LinearLayout.LayoutParams(dp(55), dp(60))
+            );
+            blocDate.setGravity(Gravity.CENTER);
+            blocDate.setOrientation(LinearLayout.VERTICAL);
+            blocDate.setBackgroundResource(R.drawable.bg_home_date);
+            blocDate.setContentDescription(getString(R.string.due_date) + ": "
+                    + new SimpleDateFormat("dd MMMM yyyy", Locale.getDefault()).format(dateLimite));
 
-        point.setLayoutParams(
-                new LinearLayout.LayoutParams(dp(9), dp(9))
-        );
+            TextView tvJour = new TextView(this);
+            tvJour.setText(new SimpleDateFormat("dd", Locale.getDefault()).format(dateLimite));
+            tvJour.setTextColor(getColor(R.color.brand_primary));
+            tvJour.setTextSize(21);
+            tvJour.setTypeface(null, Typeface.BOLD);
+            blocDate.addView(tvJour);
 
-        point.setBackgroundResource(R.drawable.bg_home_dot);
-        ligne.addView(point);
+            TextView tvMois = new TextView(this);
+            tvMois.setText(new SimpleDateFormat("MMM", Locale.getDefault()).format(dateLimite));
+            tvMois.setTextColor(getColor(R.color.text_secondary));
+            tvMois.setTextSize(10);
+            tvMois.setTypeface(null, Typeface.BOLD);
+            blocDate.addView(tvMois);
+            ligne.addView(blocDate);
+        } else {
+            View point = new View(this);
+            LinearLayout.LayoutParams pointParams =
+                    new LinearLayout.LayoutParams(dp(9), dp(9));
+            pointParams.setMargins(dp(23), 0, dp(23), 0);
+            point.setLayoutParams(pointParams);
+            point.setBackgroundResource(R.drawable.bg_home_dot);
+            ligne.addView(point);
+        }
 
         LinearLayout informations = new LinearLayout(this);
 
@@ -418,7 +414,7 @@ public class HomeActivity extends AppCompatActivity {
 
         TextView tvTitre = new TextView(this);
         tvTitre.setText(task.getTitle());
-        tvTitre.setTextColor(Color.parseColor("#172B4D"));
+        tvTitre.setTextColor(getColor(R.color.text_primary));
         tvTitre.setTextSize(14);
         tvTitre.setTypeface(null, Typeface.BOLD);
 
@@ -440,7 +436,7 @@ public class HomeActivity extends AppCompatActivity {
 
             tvMatiere.setLayoutParams(params);
             tvMatiere.setText(nomMatiere);
-            tvMatiere.setTextColor(Color.parseColor("#68778D"));
+            tvMatiere.setTextColor(getColor(R.color.text_secondary));
             tvMatiere.setTextSize(12);
 
             informations.addView(tvMatiere);
@@ -450,169 +446,13 @@ public class HomeActivity extends AppCompatActivity {
 
         TextView tvStatut = new TextView(this);
         tvStatut.setText(task.getStatus());
-        tvStatut.setTextColor(Color.parseColor("#1565C0"));
+        tvStatut.setTextColor(getColor(R.color.brand_primary));
         tvStatut.setTextSize(11);
         tvStatut.setTypeface(null, Typeface.BOLD);
 
         ligne.addView(tvStatut);
 
         conteneur.addView(ligne);
-    }
-
-    // ---------------- PROCHAINES ECHEANCES ----------------
-
-    private void afficherEcheances(ArrayList<Task> tasks) {
-
-        llEcheancesContainer.removeAllViews();
-
-        String aujourdHui = formatDate.format(new Date());
-
-        ArrayList<Task> prochainesEcheances = new ArrayList<>();
-
-        for (Task task : tasks) {
-
-            if (estTerminee(task)) {
-                continue;
-            }
-
-            String date = task.getDueDate();
-
-            if (date == null || date.trim().isEmpty()) {
-                continue;
-            }
-
-            if (estDateValide(date) && date.compareTo(aujourdHui) >= 0) {
-                prochainesEcheances.add(task);
-            }
-        }
-
-        Collections.sort(prochainesEcheances,
-                (t1, t2) -> t1.getDueDate().compareTo(t2.getDueDate())
-        );
-
-        if (prochainesEcheances.isEmpty()) {
-            afficherMessageVide(
-                    llEcheancesContainer,
-                    "Aucune prochaine échéance."
-            );
-            return;
-        }
-
-        int nombreEcheances =
-                Math.min(prochainesEcheances.size(), 2);
-
-        for (int i = 0; i < nombreEcheances; i++) {
-
-            ajouterEcheance(
-                    prochainesEcheances.get(i)
-            );
-
-            if (i < nombreEcheances - 1) {
-                ajouterSeparateur(llEcheancesContainer);
-            }
-        }
-    }
-
-    private void ajouterEcheance(Task task) {
-
-        LinearLayout ligne = new LinearLayout(this);
-
-        ligne.setLayoutParams(new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-        ));
-
-        ligne.setOrientation(LinearLayout.HORIZONTAL);
-        ligne.setGravity(Gravity.CENTER_VERTICAL);
-
-        // Bloc date
-        LinearLayout blocDate = new LinearLayout(this);
-
-        blocDate.setLayoutParams(
-                new LinearLayout.LayoutParams(dp(55), dp(60))
-        );
-
-        blocDate.setGravity(Gravity.CENTER);
-        blocDate.setOrientation(LinearLayout.VERTICAL);
-        blocDate.setBackgroundResource(R.drawable.bg_home_date);
-
-        Date date = convertirDate(task.getDueDate());
-
-        if (date != null) {
-
-            TextView tvJour = new TextView(this);
-            tvJour.setText(new SimpleDateFormat(
-                    "dd", Locale.getDefault()
-            ).format(date));
-
-            tvJour.setTextColor(Color.parseColor("#1565C0"));
-            tvJour.setTextSize(22);
-            tvJour.setTypeface(null, Typeface.BOLD);
-
-            blocDate.addView(tvJour);
-
-            TextView tvMois = new TextView(this);
-            tvMois.setText(new SimpleDateFormat(
-                    "MMM", Locale.getDefault()
-            ).format(date));
-
-            tvMois.setTextColor(Color.parseColor("#68778D"));
-            tvMois.setTextSize(10);
-            tvMois.setTypeface(null, Typeface.BOLD);
-
-            blocDate.addView(tvMois);
-        }
-
-        ligne.addView(blocDate);
-
-        // Informations de l'échéance
-        LinearLayout informations = new LinearLayout(this);
-
-        LinearLayout.LayoutParams infoParams =
-                new LinearLayout.LayoutParams(
-                        0,
-                        LinearLayout.LayoutParams.WRAP_CONTENT,
-                        1
-                );
-
-        infoParams.setMargins(dp(14), 0, 0, 0);
-
-        informations.setLayoutParams(infoParams);
-        informations.setOrientation(LinearLayout.VERTICAL);
-
-        TextView tvTitre = new TextView(this);
-        tvTitre.setText(task.getTitle());
-        tvTitre.setTextColor(Color.parseColor("#172B4D"));
-        tvTitre.setTextSize(14);
-        tvTitre.setTypeface(null, Typeface.BOLD);
-
-        informations.addView(tvTitre);
-
-        String nomMatiere = obtenirNomMatiere(task);
-
-        if (!nomMatiere.isEmpty()) {
-
-            TextView tvMatiere = new TextView(this);
-
-            LinearLayout.LayoutParams params =
-                    new LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.WRAP_CONTENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                    );
-
-            params.topMargin = dp(5);
-
-            tvMatiere.setLayoutParams(params);
-            tvMatiere.setText(nomMatiere);
-            tvMatiere.setTextColor(Color.parseColor("#68778D"));
-            tvMatiere.setTextSize(12);
-
-            informations.addView(tvMatiere);
-        }
-
-        ligne.addView(informations);
-
-        llEcheancesContainer.addView(ligne);
     }
 
     // ---------------- METHODES UTILITAIRES ----------------
@@ -635,11 +475,6 @@ public class HomeActivity extends AppCompatActivity {
         }
 
         return subject.getName();
-    }
-
-    private boolean estDateValide(String date) {
-
-        return convertirDate(date) != null;
     }
 
     private Date convertirDate(String date) {
@@ -665,7 +500,7 @@ public class HomeActivity extends AppCompatActivity {
         params.setMargins(0, dp(13), 0, dp(13));
 
         separateur.setLayoutParams(params);
-        separateur.setBackgroundColor(Color.parseColor("#E8EDF5"));
+        separateur.setBackgroundColor(getColor(R.color.outline));
 
         conteneur.addView(separateur);
     }
@@ -685,7 +520,7 @@ public class HomeActivity extends AppCompatActivity {
         ));
 
         tvMessage.setText(message);
-        tvMessage.setTextColor(Color.parseColor("#68778D"));
+        tvMessage.setTextColor(getColor(R.color.text_secondary));
         tvMessage.setTextSize(13);
         tvMessage.setGravity(Gravity.CENTER);
         tvMessage.setPadding(0, dp(12), 0, dp(12));

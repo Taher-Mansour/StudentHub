@@ -30,6 +30,7 @@ public class SubjectsActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_subjects);
+        BottomNavigation.configure(this, BottomNavigation.TAB_SUBJECTS);
 
         rvSubjects = findViewById(R.id.rvSubjects);
         tvEmptySubjects = findViewById(R.id.tvEmptySubjects);

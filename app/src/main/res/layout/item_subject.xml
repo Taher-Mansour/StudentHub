@@ -11,7 +11,7 @@
         android:id="@+id/tvSubjectName"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="#102A43"
+        android:textColor="@color/text_primary"
         android:textSize="18sp"
         android:textStyle="bold"
         android:layout_marginBottom="8dp" />
@@ -20,7 +20,7 @@
         android:id="@+id/tvSubjectCode"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="#1565C0"
+        android:textColor="@color/brand_primary"
         android:textSize="14sp"
         android:layout_marginBottom="5dp" />
 
@@ -28,7 +28,7 @@
         android:id="@+id/tvSubjectTeacher"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="#64748B"
+        android:textColor="@color/text_secondary"
         android:textSize="14sp" />
 
 </LinearLayout>

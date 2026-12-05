@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F7FB"
+    android:orientation="vertical"
+    android:background="@color/screen_background">
+
+    <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1"
+    android:background="@color/screen_background"
     android:fillViewport="true">
 
     <LinearLayout
@@ -15,7 +22,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Nouvelle tâche"
-            android:textColor="#172B4D"
+            android:textColor="@color/text_primary"
             android:textSize="25sp"
             android:textStyle="bold"
             android:layout_marginBottom="24dp" />
@@ -24,40 +31,46 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Titre"
-            android:textColor="#172B4D"
+            android:textColor="@color/text_primary"
             android:textStyle="bold" />
 
         <EditText
+            android:background="@drawable/bg_form_input"
             android:id="@+id/etTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Exemple : Réviser Java"
             android:inputType="textCapSentences"
-            android:backgroundTint="#1565C0"
-            android:layout_marginBottom="16dp" />
+            android:layout_marginBottom="16dp" 
+            android:padding="14dp" 
+            android:textColor="@color/text_primary" 
+            android:textColorHint="@color/text_muted" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Description"
-            android:textColor="#172B4D"
+            android:textColor="@color/text_primary"
             android:textStyle="bold" />
 
         <EditText
+            android:background="@drawable/bg_form_input"
             android:id="@+id/etDescription"
             android:layout_width="match_parent"
             android:layout_height="120dp"
             android:hint="Description de la tâche..."
             android:gravity="top"
             android:inputType="textMultiLine|textCapSentences"
-            android:backgroundTint="#1565C0"
-            android:layout_marginBottom="16dp" />
+            android:layout_marginBottom="16dp" 
+            android:padding="14dp" 
+            android:textColor="@color/text_primary" 
+            android:textColorHint="@color/text_muted" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Date limite"
-            android:textColor="#172B4D"
+            android:textColor="@color/text_primary"
             android:textStyle="bold" />
 
         <TextView
@@ -67,8 +80,8 @@
             android:gravity="center_vertical"
             android:paddingStart="12dp"
             android:text="Sélectionner une date"
-            android:textColor="#68778D"
-            android:background="#FFFFFF"
+            android:textColor="@color/text_secondary"
+            android:background="@drawable/bg_home_date"
             android:clickable="true"
             android:focusable="true"
             android:layout_marginBottom="16dp" />
@@ -77,29 +90,33 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Priorité"
-            android:textColor="#172B4D"
+            android:textColor="@color/text_primary"
             android:textStyle="bold" />
 
         <Spinner
+            android:background="@drawable/bg_form_input"
             android:id="@+id/spPriority"
             android:layout_width="match_parent"
             android:layout_height="50dp"
-            android:backgroundTint="#1565C0"
-            android:layout_marginBottom="16dp" />
+            android:layout_marginBottom="16dp" 
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Matière"
-            android:textColor="#172B4D"
+            android:textColor="@color/text_primary"
             android:textStyle="bold" />
 
         <Spinner
+            android:background="@drawable/bg_form_input"
             android:id="@+id/spSubject"
             android:layout_width="match_parent"
             android:layout_height="50dp"
-            android:backgroundTint="#1565C0"
-            android:layout_marginBottom="28dp" />
+            android:layout_marginBottom="28dp" 
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp" />
 
         <Button
             android:id="@+id/btnSave"
@@ -107,7 +124,7 @@
             android:layout_height="wrap_content"
             android:text="Enregistrer la tâche"
             android:textAllCaps="false"
-            android:backgroundTint="#1565C0" />
+            android:backgroundTint="@color/brand_primary" />
 
         <Button
             android:id="@+id/btnCancel"
@@ -115,8 +132,11 @@
             android:layout_height="wrap_content"
             android:text="Annuler"
             android:textAllCaps="false"
-            android:backgroundTint="#68778D" />
+            android:backgroundTint="@color/text_secondary" />
 
     </LinearLayout>
 
 </ScrollView>
+
+    <include layout="@layout/bottom_navigation" />
+</LinearLayout>

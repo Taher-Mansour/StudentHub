@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F7FC"
+    android:orientation="vertical"
+    android:background="@color/screen_background">
+
+    <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1"
+    android:background="@color/screen_background"
     android:fillViewport="true"
     android:overScrollMode="never">
 
@@ -22,7 +29,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/app_name"
-                android:textColor="#1565C0"
+                android:textColor="@color/brand_primary"
                 android:textSize="25sp"
                 android:textStyle="bold" />
 
@@ -31,7 +38,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="@string/subject_information_subtitle"
-                android:textColor="#68778D"
+                android:textColor="@color/text_secondary"
                 android:textSize="13sp" />
 
         </LinearLayout>
@@ -50,7 +57,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/subject_details_label"
-                android:textColor="#DCEBFF"
+                android:textColor="@color/hero_text"
                 android:textSize="12sp"
                 android:textStyle="bold"
                 android:letterSpacing="0.08" />
@@ -61,7 +68,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:text="@string/subject_name_placeholder"
-                android:textColor="#FFFFFF"
+                android:textColor="@color/white"
                 android:textSize="23sp"
                 android:textStyle="bold"
                 android:maxLines="2" />
@@ -72,7 +79,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="CODE"
-                android:textColor="#EAF2FF"
+                android:textColor="@color/hero_text"
                 android:textSize="14sp" />
 
         </LinearLayout>
@@ -84,7 +91,7 @@
             android:layout_marginTop="28dp"
             android:layout_marginBottom="13dp"
             android:text="@string/general_information"
-            android:textColor="#172B4D"
+            android:textColor="@color/text_primary"
             android:textSize="19sp"
             android:textStyle="bold" />
 
@@ -101,7 +108,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/teacher"
-                android:textColor="#68778D"
+                android:textColor="@color/text_secondary"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
@@ -111,7 +118,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="7dp"
                 android:text="@string/subject_teacher_hint"
-                android:textColor="#172B4D"
+                android:textColor="@color/text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -119,13 +126,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginVertical="17dp"
-                android:background="#E8EDF5" />
+                android:background="@color/outline" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/description"
-                android:textColor="#68778D"
+                android:textColor="@color/text_secondary"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
@@ -135,7 +142,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="9dp"
                 android:text="@string/subject_description_hint"
-                android:textColor="#172B4D"
+                android:textColor="@color/text_primary"
                 android:textSize="15sp"
                 android:lineSpacingExtra="4dp" />
 
@@ -148,7 +155,7 @@
             android:layout_marginTop="28dp"
             android:layout_marginBottom="13dp"
             android:text="@string/subject_management"
-            android:textColor="#172B4D"
+            android:textColor="@color/text_primary"
             android:textSize="19sp"
             android:textStyle="bold" />
 
@@ -161,7 +168,7 @@
             android:stateListAnimator="@null"
             android:text="@string/edit_subject"
             android:textAllCaps="false"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/white"
             android:textSize="15sp"
             android:textStyle="bold" />
 
@@ -170,11 +177,11 @@
             android:layout_width="match_parent"
             android:layout_height="54dp"
             android:layout_marginTop="12dp"
-            android:backgroundTint="#FFF3E0"
+            android:backgroundTint="@color/warning_surface"
             android:stateListAnimator="@null"
             android:text="@string/archive_subject"
             android:textAllCaps="false"
-            android:textColor="#D97706"
+            android:textColor="@color/warning"
             android:textSize="15sp"
             android:textStyle="bold" />
 
@@ -185,9 +192,12 @@
             android:layout_marginTop="22dp"
             android:gravity="center"
             android:text="@string/student_footer"
-            android:textColor="#8A98AB"
+            android:textColor="@color/text_muted"
             android:textSize="11sp" />
 
     </LinearLayout>
 
 </ScrollView>
+
+    <include layout="@layout/bottom_navigation" />
+</LinearLayout>

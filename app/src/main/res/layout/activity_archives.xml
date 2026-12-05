@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F7FC"
+    android:orientation="vertical"
+    android:background="@color/screen_background">
+
+    <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1"
+    android:background="@color/screen_background"
     android:fillViewport="true"
     android:overScrollMode="never">
 
@@ -17,7 +24,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/archives_title"
-            android:textColor="#172B4D"
+            android:textColor="@color/text_primary"
             android:textSize="24sp"
             android:textStyle="bold" />
 
@@ -27,7 +34,7 @@
             android:layout_marginTop="4dp"
             android:layout_marginBottom="16dp"
             android:text="@string/archives_subtitle"
-            android:textColor="#68778D"
+            android:textColor="@color/text_secondary"
             android:textSize="13sp" />
 
         <!-- Carte matières archivées -->
@@ -37,14 +44,14 @@
             android:orientation="vertical"
             android:background="@drawable/bg_home_card"
             android:elevation="2dp"
-            android:padding="12dp">
+            android:padding="16dp">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/archived_subjects"
-                android:textColor="#172B4D"
-                android:textSize="16sp"
+                android:textColor="@color/text_primary"
+                android:textSize="17sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -53,23 +60,23 @@
                 android:layout_marginTop="3dp"
                 android:layout_marginBottom="8dp"
                 android:text="@string/archived_subjects_description"
-                android:textColor="#68778D"
+                android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#E8EDF5" />
+                android:background="@color/outline" />
 
             <TextView
                 android:id="@+id/tvEmptyArchivedSubjects"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/no_archived_subjects"
-                android:textColor="#94A3B8"
+                android:textColor="@color/text_muted"
                 android:textSize="13sp"
                 android:gravity="center"
-                android:padding="12dp" />
+                android:padding="16dp" />
 
             <LinearLayout
                 android:id="@+id/layoutArchivedSubjects"
@@ -91,14 +98,14 @@
             android:orientation="vertical"
             android:background="@drawable/bg_home_card"
             android:elevation="2dp"
-            android:padding="12dp">
+            android:padding="16dp">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/archived_tasks"
-                android:textColor="#172B4D"
-                android:textSize="16sp"
+                android:textColor="@color/text_primary"
+                android:textSize="17sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -107,23 +114,23 @@
                 android:layout_marginTop="3dp"
                 android:layout_marginBottom="8dp"
                 android:text="@string/archived_tasks_description"
-                android:textColor="#68778D"
+                android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#E8EDF5" />
+                android:background="@color/outline" />
 
             <TextView
                 android:id="@+id/tvEmptyArchivedTasks"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/no_archived_tasks"
-                android:textColor="#94A3B8"
+                android:textColor="@color/text_muted"
                 android:textSize="13sp"
                 android:gravity="center"
-                android:padding="12dp" />
+                android:padding="16dp" />
 
             <LinearLayout
                 android:id="@+id/layoutArchivedTasks"
@@ -140,10 +147,13 @@
             android:layout_marginTop="12dp"
             android:gravity="center"
             android:text="@string/archives_information"
-            android:textColor="#94A3B8"
+            android:textColor="@color/text_muted"
             android:textSize="11sp"
             android:padding="4dp" />
 
     </LinearLayout>
 
 </ScrollView>
+
+    <include layout="@layout/bottom_navigation" />
+</LinearLayout>

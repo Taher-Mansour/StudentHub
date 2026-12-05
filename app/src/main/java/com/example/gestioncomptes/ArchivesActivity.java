@@ -4,12 +4,16 @@ package com.example.gestioncomptes;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.android.material.button.MaterialButton;
 
 import com.example.gestioncomptes.models.Subject;
 import com.example.gestioncomptes.models.Task;
@@ -31,6 +35,7 @@ public class ArchivesActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_archives);
+        BottomNavigation.configure(this, BottomNavigation.TAB_ARCHIVES);
 
         userId = getIntent().getIntExtra("USER_ID", -1);
 
@@ -91,7 +96,28 @@ public class ArchivesActivity extends AppCompatActivity {
 
             LinearLayout item = creerConteneur();
 
+            LinearLayout informations = new LinearLayout(this);
+            informations.setOrientation(LinearLayout.VERTICAL);
             TextView name = creerTexte(subject.getName());
+            informations.addView(name);
+
+            String code = subject.getCode();
+            String teacher = subject.getTeacher();
+            StringBuilder details = new StringBuilder();
+            if (code != null && !code.trim().isEmpty()) details.append(code.trim());
+            if (teacher != null && !teacher.trim().isEmpty()) {
+                if (details.length() > 0) details.append(" · ");
+                details.append(teacher.trim());
+            }
+            if (details.length() > 0) {
+                TextView subtitle = creerSousTexte(details.toString());
+                LinearLayout.LayoutParams subtitleParams = new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.WRAP_CONTENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
+                );
+                subtitleParams.topMargin = dp(4);
+                informations.addView(subtitle, subtitleParams);
+            }
 
             Button restoreButton = creerBouton(
                     getString(R.string.restore)
@@ -99,7 +125,7 @@ public class ArchivesActivity extends AppCompatActivity {
 
             restoreButton.setOnClickListener(v -> restaurerMatiere(subject));
 
-            item.addView(name, new LinearLayout.LayoutParams(
+            item.addView(informations, new LinearLayout.LayoutParams(
                     0,
                     LinearLayout.LayoutParams.WRAP_CONTENT,
                     1
@@ -135,12 +161,20 @@ public class ArchivesActivity extends AppCompatActivity {
             TextView title = creerTexte(task.getTitle());
 
             TextView date = new TextView(this);
-            date.setText(getString(
-                    R.string.task_date_label,
-                    task.getDueDate()
-            ));
-            date.setTextColor(0xFF64748B);
-            date.setTextSize(13);
+            String dueDate = task.getDueDate();
+            if (dueDate == null || dueDate.trim().isEmpty()) {
+                date.setVisibility(View.GONE);
+            } else {
+                date.setText(getString(R.string.task_date_label, dueDate));
+                date.setTextColor(getColor(R.color.brand_primary));
+                date.setTextSize(12);
+                LinearLayout.LayoutParams dateParams = new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.WRAP_CONTENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
+                );
+                dateParams.topMargin = dp(5);
+                date.setLayoutParams(dateParams);
+            }
 
             informations.addView(title);
             informations.addView(date);
@@ -214,46 +248,65 @@ public class ArchivesActivity extends AppCompatActivity {
     }
 
     private LinearLayout creerConteneur() {
-
         LinearLayout item = new LinearLayout(this);
         item.setOrientation(LinearLayout.HORIZONTAL);
         item.setGravity(Gravity.CENTER_VERTICAL);
-        item.setPadding(12, 12, 12, 12);
-        item.setBackgroundColor(0xFFFFFFFF);
+        item.setPadding(dp(14), dp(13), dp(12), dp(13));
 
-        LinearLayout.LayoutParams params =
-                new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                );
+        GradientDrawable background = new GradientDrawable();
+        background.setColor(getColor(R.color.surface));
+        background.setCornerRadius(dp(16));
+        background.setStroke(dp(1), getColor(R.color.outline));
+        item.setBackground(background);
+        item.setClipToOutline(true);
+        item.setElevation(dp(2));
 
-        params.setMargins(0, 0, 0, 10);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+        );
+        params.setMargins(dp(2), dp(8), dp(2), dp(4));
         item.setLayoutParams(params);
-
         return item;
     }
 
     private TextView creerTexte(String value) {
-
         TextView text = new TextView(this);
         text.setText(value);
-        text.setTextColor(0xFF172B4D);
+        text.setTextColor(getColor(R.color.text_primary));
         text.setTextSize(15);
-        text.setPadding(4, 4, 8, 4);
+        text.setTypeface(null, Typeface.BOLD);
+        return text;
+    }
 
+    private TextView creerSousTexte(String value) {
+        TextView text = new TextView(this);
+        text.setText(value);
+        text.setTextColor(getColor(R.color.text_secondary));
+        text.setTextSize(12);
         return text;
     }
 
     private Button creerBouton(String value) {
-
-        Button button = new Button(this);
+        MaterialButton button = new MaterialButton(this);
         button.setText(value);
         button.setAllCaps(false);
-        button.setTextColor(0xFFFFFFFF);
+        button.setTextSize(13);
+        button.setTypeface(null, Typeface.BOLD);
+        button.setTextColor(getColor(R.color.brand_primary));
         button.setBackgroundTintList(
-                android.content.res.ColorStateList.valueOf(0xFF1565C0)
+                android.content.res.ColorStateList.valueOf(getColor(R.color.brand_primary_light))
         );
-
+        button.setCornerRadius(dp(12));
+        button.setInsetTop(0);
+        button.setInsetBottom(0);
+        button.setMinHeight(dp(40));
+        button.setPadding(dp(14), 0, dp(14), 0);
         return button;
     }
+
+    private int dp(int value) {
+        return (int) (value * getResources().getDisplayMetrics().density + 0.5f);
+    }
+
 }

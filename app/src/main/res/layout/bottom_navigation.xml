@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="68dp"
+    android:orientation="horizontal"
+    android:gravity="center"
+    android:background="@color/surface"
+    android:elevation="10dp"
+    android:paddingStart="8dp"
+    android:paddingEnd="8dp">
+
+    <LinearLayout android:id="@+id/navHome" style="@style/BottomNavigationItem">
+        <ImageView android:id="@+id/iconNavHome" style="@style/BottomNavigationIcon" android:src="@drawable/ic_nav_home" />
+        <TextView android:id="@+id/labelNavHome" style="@style/BottomNavigationLabel" android:text="@string/home" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/navMatieres" style="@style/BottomNavigationItem">
+        <ImageView android:id="@+id/iconNavMatieres" style="@style/BottomNavigationIcon" android:src="@drawable/ic_nav_subjects" />
+        <TextView android:id="@+id/labelNavMatieres" style="@style/BottomNavigationLabel" android:text="@string/subjects" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/navTaches" style="@style/BottomNavigationItem">
+        <ImageView android:id="@+id/iconNavTaches" style="@style/BottomNavigationIcon" android:src="@drawable/ic_nav_tasks" />
+        <TextView android:id="@+id/labelNavTaches" style="@style/BottomNavigationLabel" android:text="@string/tasks" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/navArchives" style="@style/BottomNavigationItem">
+        <ImageView android:id="@+id/iconNavArchives" style="@style/BottomNavigationIcon" android:src="@drawable/ic_nav_archive" />
+        <TextView android:id="@+id/labelNavArchives" style="@style/BottomNavigationLabel" android:text="@string/open_archives" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/navProfil" style="@style/BottomNavigationItem">
+        <ImageView android:id="@+id/iconNavProfil" style="@style/BottomNavigationIcon" android:src="@drawable/ic_nav_profile" />
+        <TextView android:id="@+id/labelNavProfil" style="@style/BottomNavigationLabel" android:text="@string/profile" />
+    </LinearLayout>
+</LinearLayout>

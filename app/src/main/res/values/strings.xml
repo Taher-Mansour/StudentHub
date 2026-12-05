@@ -266,5 +266,10 @@
     <string name="archived_subjects_description">Vos anciennes matières</string>
     <string name="archived_tasks_description">Vos tâches mises de côté</string>
     <string name="archives_information">Vos données sont conservées. Vous pouvez les restaurer à tout moment.</string>
-
+    <string name="filter_by_status">Filtrer par statut</string>
+    <string name="filter_all">Toutes les tâches</string>
+    <string name="no_tasks_for_filter">Aucune tâche pour ce statut.</string>
+    <string name="filter_by_subject">Filtrer par matière</string>
+    <string name="filter_all_subjects">Toutes les matières</string>
+    <string name="task_overdue_label">En retard — Date limite : %1$s</string>
 </resources>

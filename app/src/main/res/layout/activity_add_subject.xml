@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F7FB"
+    android:orientation="vertical"
+    android:background="@color/screen_background">
+
+    <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1"
+    android:background="@color/screen_background"
     android:fillViewport="true">
 
     <LinearLayout
@@ -16,7 +23,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/subject_form_title"
-            android:textColor="#102A43"
+            android:textColor="@color/text_primary"
             android:textSize="26sp"
             android:textStyle="bold"
             android:layout_marginBottom="8dp" />
@@ -26,7 +33,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/subject_form_subtitle"
-            android:textColor="#64748B"
+            android:textColor="@color/text_secondary"
             android:textSize="14sp"
             android:layout_marginBottom="24dp" />
 
@@ -37,9 +44,9 @@
             android:hint="@string/subject_name_hint"
             android:inputType="textCapSentences"
             android:padding="14dp"
-            android:textColor="#102A43"
-            android:textColorHint="#64748B"
-            android:background="@drawable/bg_input_subject"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary"
+            android:background="@drawable/bg_form_input"
             android:layout_marginBottom="14dp" />
 
         <EditText
@@ -49,9 +56,9 @@
             android:hint="@string/subject_code_hint"
             android:inputType="textCapCharacters"
             android:padding="14dp"
-            android:textColor="#102A43"
-            android:textColorHint="#64748B"
-            android:background="@drawable/bg_input_subject"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary"
+            android:background="@drawable/bg_form_input"
             android:layout_marginBottom="14dp" />
 
         <EditText
@@ -61,9 +68,9 @@
             android:hint="@string/subject_teacher_hint"
             android:inputType="textCapWords"
             android:padding="14dp"
-            android:textColor="#102A43"
-            android:textColorHint="#64748B"
-            android:background="@drawable/bg_input_subject"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary"
+            android:background="@drawable/bg_form_input"
             android:layout_marginBottom="14dp" />
 
         <EditText
@@ -74,9 +81,9 @@
             android:gravity="top"
             android:inputType="textMultiLine|textCapSentences"
             android:padding="14dp"
-            android:textColor="#102A43"
-            android:textColorHint="#64748B"
-            android:background="@drawable/bg_input_subject"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary"
+            android:background="@drawable/bg_form_input"
             android:layout_marginBottom="24dp" />
 
         <Button
@@ -85,10 +92,13 @@
             android:layout_height="55dp"
             android:text="@string/save_subject"
             android:textAllCaps="false"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/white"
             android:textSize="16sp"
-            android:backgroundTint="#1565C0" />
+            android:backgroundTint="@color/brand_primary" />
 
     </LinearLayout>
 
 </ScrollView>
+
+    <include layout="@layout/bottom_navigation" />
+</LinearLayout>

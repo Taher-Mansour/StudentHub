@@ -4,14 +4,14 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F5F7FB"
+    android:background="@color/screen_background"
     android:padding="20dp">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/subjects_title"
-        android:textColor="#102A43"
+        android:textColor="@color/text_primary"
         android:textSize="26sp"
         android:textStyle="bold"
         android:layout_marginBottom="6dp" />
@@ -20,7 +20,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/subjects_subtitle"
-        android:textColor="#64748B"
+        android:textColor="@color/text_secondary"
         android:textSize="14sp"
         android:layout_marginBottom="20dp" />
 
@@ -30,29 +30,36 @@
         android:layout_height="55dp"
         android:text="@string/add_subject"
         android:textAllCaps="false"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/white"
         android:textSize="16sp"
-        android:backgroundTint="#1565C0"
+        android:backgroundTint="@color/brand_primary"
         android:layout_marginBottom="20dp" />
 
-    <TextView
-        android:id="@+id/tvEmptySubjects"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/subjects_empty"
-        android:textColor="#64748B"
-        android:textSize="15sp"
-        android:gravity="center"
-        android:padding="24dp"
-        android:visibility="gone" />
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvSubjects"
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:clipToPadding="false"
-        android:paddingBottom="12dp"
-        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+        android:layout_weight="1">
 
+        <TextView
+            android:id="@+id/tvEmptySubjects"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/subjects_empty"
+            android:textColor="@color/text_secondary"
+            android:textSize="15sp"
+            android:gravity="center"
+            android:padding="24dp"
+            android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvSubjects"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="12dp"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+    </FrameLayout>
+
+    <include layout="@layout/bottom_navigation" />
 </LinearLayout>

@@ -263,4 +263,11 @@
     <string name="archives_subtitle">Find your archived subjects and tasks.</string>
     <string name="archived_subjects_description">Your previous subjects</string>
     <string name="archived_tasks_description">Your archived tasks</string>
-    <string name="archives_information">Your data is preserved. You can restore it at any time.</string></resources>
+    <string name="archives_information">Your data is preserved. You can restore it at any time.</string>
+    <string name="filter_by_status">Filter by status</string>
+    <string name="filter_all">All tasks</string>
+    <string name="no_tasks_for_filter">No tasks for this status.</string>
+    <string name="filter_by_subject">Filter by subject</string>
+    <string name="filter_all_subjects">All subjects</string>
+    <string name="task_overdue_label">Overdue — Due date: %1$s</string>
+</resources>

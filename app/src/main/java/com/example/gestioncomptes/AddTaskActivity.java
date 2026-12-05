@@ -37,6 +37,7 @@ public class AddTaskActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_add_task);
+        BottomNavigation.configure(this, BottomNavigation.TAB_TASKS);
 
         userId = getIntent().getIntExtra("USER_ID", -1);
 

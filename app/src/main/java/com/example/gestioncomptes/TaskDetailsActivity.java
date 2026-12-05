@@ -48,6 +48,7 @@ public class TaskDetailsActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_task_details);
+        BottomNavigation.configure(this, BottomNavigation.TAB_TASKS);
 
         initialiserComposants();
 
@@ -327,7 +328,7 @@ public class TaskDetailsActivity extends AppCompatActivity {
             TextView title = dialog.findViewById(titleId);
 
             if (title != null) {
-                title.setTextColor(Color.parseColor("#102A43"));
+                title.setTextColor(getColor(R.color.text_primary));
                 title.setTextSize(20);
             }
 
@@ -340,15 +341,15 @@ public class TaskDetailsActivity extends AppCompatActivity {
             TextView message = dialog.findViewById(messageId);
 
             if (message != null) {
-                message.setTextColor(Color.parseColor("#64748B"));
+                message.setTextColor(getColor(R.color.text_secondary));
                 message.setTextSize(15);
             }
 
             dialog.getButton(AlertDialog.BUTTON_NEGATIVE)
-                    .setTextColor(Color.parseColor("#1565C0"));
+                    .setTextColor(getColor(R.color.brand_primary));
 
             dialog.getButton(AlertDialog.BUTTON_POSITIVE)
-                    .setTextColor(Color.parseColor("#D97706"));
+                    .setTextColor(getColor(R.color.warning));
         });
 
         dialog.show();

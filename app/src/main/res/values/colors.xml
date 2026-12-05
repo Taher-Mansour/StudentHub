@@ -2,6 +2,22 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="subject_primary">#1565C0</color>
+    <color name="brand_primary">#0F766E</color>
+    <color name="brand_primary_dark">#115E59</color>
+    <color name="brand_primary_light">#D9F2EC</color>
+    <color name="brand_secondary">#F27A64</color>
+    <color name="hero_text">#D9F2EC</color>
+    <color name="screen_background">#F5F7F4</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#19312E</color>
+    <color name="text_secondary">#637570</color>
+    <color name="text_muted">#84938E</color>
+    <color name="outline">#DCE6E1</color>
+    <color name="warning">#C46212</color>
+    <color name="warning_surface">#FFF1E4</color>
+    <color name="success">#267653</color>
+    <color name="success_surface">#E4F3EA</color>
+    <color name="subject_primary">#0F766E</color>
     <color name="subject_delete">#C62828</color>
+    <color name="error_surface">#FCE9E7</color>
 </resources>
