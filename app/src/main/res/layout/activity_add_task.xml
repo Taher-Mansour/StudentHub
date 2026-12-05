@@ -79,7 +79,7 @@
             android:layout_height="50dp"
             android:gravity="center_vertical"
             android:paddingStart="12dp"
-            android:text="Sélectionner une date"
+            android:text="@string/task_date_placeholder"
             android:textColor="@color/text_secondary"
             android:background="@drawable/bg_home_date"
             android:clickable="true"

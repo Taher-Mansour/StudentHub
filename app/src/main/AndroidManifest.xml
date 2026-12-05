@@ -46,6 +46,10 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".MonthlyCalendarActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".TasksActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

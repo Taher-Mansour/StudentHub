@@ -21,6 +21,8 @@ import java.util.Locale;
 
 public class AddTaskActivity extends AppCompatActivity {
 
+    public static final String EXTRA_DUE_DATE = "DUE_DATE";
+
     private EditText etTitle, etDescription;
     private TextView tvDueDate;
     private Spinner spPriority, spSubject;
@@ -40,6 +42,8 @@ public class AddTaskActivity extends AppCompatActivity {
         BottomNavigation.configure(this, BottomNavigation.TAB_TASKS);
 
         userId = getIntent().getIntExtra("USER_ID", -1);
+        String prefilledDate = getIntent().getStringExtra(EXTRA_DUE_DATE);
+        if (parseIsoDate(prefilledDate) != null) dueDate = prefilledDate;
 
         databaseHelper = new DatabaseHelper(this);
 
@@ -160,6 +164,23 @@ public class AddTaskActivity extends AppCompatActivity {
         );
 
         dialog.show();
+    }
+
+    private Calendar parseIsoDate(String value) {
+        if (value == null || value.length() != 10
+                || value.charAt(4) != '-' || value.charAt(7) != '-') return null;
+        try {
+            Calendar date = Calendar.getInstance();
+            date.clear();
+            date.setLenient(false);
+            date.set(Integer.parseInt(value.substring(0, 4)),
+                    Integer.parseInt(value.substring(5, 7)) - 1,
+                    Integer.parseInt(value.substring(8, 10)), 0, 0, 0);
+            date.getTimeInMillis();
+            return date;
+        } catch (IllegalArgumentException exception) {
+            return null;
+        }
     }
 
     private void configurerBoutons() {

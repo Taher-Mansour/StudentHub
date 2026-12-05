@@ -20,4 +20,6 @@
     <color name="subject_primary">#0F766E</color>
     <color name="subject_delete">#C62828</color>
     <color name="error_surface">#FCE9E7</color>
+    <color name="calendar_todo_blue">#1976D2</color>
+    <color name="calendar_todo_surface">#E3F2FD</color>
 </resources>

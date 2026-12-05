@@ -282,4 +282,27 @@
     <string name="task_sort_due_date">Échéance la plus proche</string>
     <string name="show_filters">Afficher les filtres</string>
     <string name="hide_filters">Masquer les filtres</string>
+    <string name="calendar_title">Calendrier</string>
+    <string name="calendar_week_range">%1$s – %2$s</string>
+    <string name="calendar_previous_week">Semaine précédente</string>
+    <string name="calendar_next_week">Semaine suivante</string>
+    <string name="calendar_previous_month">Mois précédent</string>
+    <string name="calendar_next_month">Mois suivant</string>
+    <string name="calendar_today">Aujourd’hui</string>
+    <string name="calendar_today_badge">Aujourd’hui</string>
+    <string name="calendar_selected_badge">Sélectionné</string>
+    <string name="calendar_selected">sélectionné</string>
+    <string name="calendar_add_task">Ajouter une tâche</string>
+    <string name="calendar_add_for_day">Ajouter une tâche le %1$s</string>
+    <string name="calendar_add_for_selected_date">Ajouter le %1$s</string>
+    <string name="calendar_select_day_hint">Touchez un jour pour le sélectionner.</string>
+    <string name="calendar_empty_week">Aucune tâche cette semaine.</string>
+    <string name="calendar_empty_day">Aucune tâche ce jour.</string>
+    <string name="calendar_overdue">En retard</string>
+    <string name="calendar_unknown_subject">Matière indisponible</string>
+    <string name="calendar_open_short">Calendrier</string>
+    <string name="calendar_more_tasks">+%1$d</string>
+    <string name="calendar_accessibility_one_task">tâche</string>
+    <string name="calendar_accessibility_many_tasks">tâches</string>
+    <string name="task_date_placeholder">Sélectionner une date</string>
 </resources>

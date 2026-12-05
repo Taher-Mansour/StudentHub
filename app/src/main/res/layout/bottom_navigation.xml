@@ -25,6 +25,10 @@
         <ImageView android:id="@+id/iconNavArchives" style="@style/BottomNavigationIcon" android:src="@drawable/ic_nav_archive" />
         <TextView android:id="@+id/labelNavArchives" style="@style/BottomNavigationLabel" android:text="@string/open_archives" />
     </LinearLayout>
+    <LinearLayout android:id="@+id/navCalendar" style="@style/BottomNavigationItem">
+        <ImageView android:id="@+id/iconNavCalendar" style="@style/BottomNavigationIcon" android:src="@drawable/ic_nav_calendar" />
+        <TextView android:id="@+id/labelNavCalendar" style="@style/BottomNavigationLabel" android:text="@string/calendar_title" />
+    </LinearLayout>
     <LinearLayout android:id="@+id/navProfil" style="@style/BottomNavigationItem">
         <ImageView android:id="@+id/iconNavProfil" style="@style/BottomNavigationIcon" android:src="@drawable/ic_nav_profile" />
         <TextView android:id="@+id/labelNavProfil" style="@style/BottomNavigationLabel" android:text="@string/profile" />

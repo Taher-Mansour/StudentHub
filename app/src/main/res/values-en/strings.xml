@@ -280,4 +280,27 @@
     <string name="task_sort_due_date">Nearest due date</string>
     <string name="show_filters">Show filters</string>
     <string name="hide_filters">Hide filters</string>
+    <string name="calendar_title">Calendar</string>
+    <string name="calendar_week_range">%1$s – %2$s</string>
+    <string name="calendar_previous_week">Previous week</string>
+    <string name="calendar_next_week">Next week</string>
+    <string name="calendar_previous_month">Previous month</string>
+    <string name="calendar_next_month">Next month</string>
+    <string name="calendar_today">Today</string>
+    <string name="calendar_today_badge">Today</string>
+    <string name="calendar_selected_badge">Selected</string>
+    <string name="calendar_selected">selected</string>
+    <string name="calendar_add_task">Add a task</string>
+    <string name="calendar_add_for_day">Add a task on %1$s</string>
+    <string name="calendar_add_for_selected_date">Add on %1$s</string>
+    <string name="calendar_select_day_hint">Tap a day to select it.</string>
+    <string name="calendar_empty_week">No tasks this week.</string>
+    <string name="calendar_empty_day">No tasks on this day.</string>
+    <string name="calendar_overdue">Overdue</string>
+    <string name="calendar_unknown_subject">Subject unavailable</string>
+    <string name="calendar_open_short">Calendar</string>
+    <string name="calendar_more_tasks">+%1$d</string>
+    <string name="calendar_accessibility_one_task">task</string>
+    <string name="calendar_accessibility_many_tasks">tasks</string>
+    <string name="task_date_placeholder">Select a date</string>
 </resources>

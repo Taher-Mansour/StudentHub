@@ -13,6 +13,7 @@ public final class BottomNavigation {
     public static final int TAB_SUBJECTS = 1;
     public static final int TAB_TASKS = 2;
     public static final int TAB_ARCHIVES = 3;
+    public static final int TAB_CALENDAR = 4;
 
     private BottomNavigation() { }
 
@@ -26,6 +27,8 @@ public final class BottomNavigation {
                 TasksActivity.class, TAB_TASKS, selectedTab, userId);
         configureItem(activity, R.id.navArchives, R.id.iconNavArchives, R.id.labelNavArchives,
                 ArchivesActivity.class, TAB_ARCHIVES, selectedTab, userId);
+        configureItem(activity, R.id.navCalendar, R.id.iconNavCalendar, R.id.labelNavCalendar,
+                MonthlyCalendarActivity.class, TAB_CALENDAR, selectedTab, userId);
         View profile = activity.findViewById(R.id.navProfil);
         ImageView profileIcon = activity.findViewById(R.id.iconNavProfil);
         TextView profileLabel = activity.findViewById(R.id.labelNavProfil);
