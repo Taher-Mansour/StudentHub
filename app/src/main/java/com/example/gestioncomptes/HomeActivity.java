@@ -445,7 +445,7 @@ public class HomeActivity extends AppCompatActivity {
         ligne.addView(informations);
 
         TextView tvStatut = new TextView(this);
-        tvStatut.setText(task.getStatus());
+        tvStatut.setText(TaskValues.statusForDisplay(this, task.getStatus()));
         tvStatut.setTextColor(getColor(R.color.brand_primary));
         tvStatut.setTextSize(11);
         tvStatut.setTypeface(null, Typeface.BOLD);
@@ -459,8 +459,9 @@ public class HomeActivity extends AppCompatActivity {
 
     private boolean estTerminee(Task task) {
 
-        return task.getStatus() != null
-                && task.getStatus().trim().equalsIgnoreCase("Terminée");
+        return TaskValues.STATUS_COMPLETED.equals(
+                TaskValues.statusForStorage(task.getStatus())
+        );
     }
 
     private String obtenirNomMatiere(Task task) {

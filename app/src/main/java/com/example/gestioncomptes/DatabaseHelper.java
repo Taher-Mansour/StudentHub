@@ -17,7 +17,7 @@ import java.util.ArrayList;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "gestion_comptes.db";
-    private static final int DATABASE_VERSION = 4;
+    private static final int DATABASE_VERSION = 5;
 
     public DatabaseHelper(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
@@ -106,6 +106,39 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                     "ALTER TABLE tasks ADD COLUMN " +
                             "is_archived INTEGER NOT NULL DEFAULT 0"
             );
+        }
+
+        if (oldVersion < 5) {
+            migrerValeursTachesEnAnglais(db);
+        }
+    }
+
+    private void migrerValeursTachesEnAnglais(SQLiteDatabase db) {
+        Cursor cursor = db.query(
+                "tasks",
+                new String[]{"id", "priority", "status"},
+                null,
+                null,
+                null,
+                null,
+                null
+        );
+
+        ArrayList<Integer> ids = new ArrayList<>();
+        ArrayList<String> priorities = new ArrayList<>();
+        ArrayList<String> statuses = new ArrayList<>();
+        while (cursor.moveToNext()) {
+            ids.add(cursor.getInt(cursor.getColumnIndexOrThrow("id")));
+            priorities.add(cursor.getString(cursor.getColumnIndexOrThrow("priority")));
+            statuses.add(cursor.getString(cursor.getColumnIndexOrThrow("status")));
+        }
+        cursor.close();
+
+        for (int i = 0; i < ids.size(); i++) {
+            ContentValues values = new ContentValues();
+            values.put("priority", TaskValues.priorityForStorage(priorities.get(i)));
+            values.put("status", TaskValues.statusForStorage(statuses.get(i)));
+            db.update("tasks", values, "id = ?", new String[]{String.valueOf(ids.get(i))});
         }
     }
 
@@ -223,6 +256,10 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     // Ajouter une matière
     public boolean ajouterMatiere(Subject subject) {
 
+        if (codeMatiereExiste(subject.getCode(), subject.getUserId(), -1)) {
+            return false;
+        }
+
         SQLiteDatabase db = this.getWritableDatabase();
 
         ContentValues values = new ContentValues();
@@ -237,6 +274,32 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         long resultat = db.insert("subjects", null, values);
 
         return resultat != -1;
+    }
+
+    public boolean codeMatiereExiste(String code, int userId, int subjectIdExclu) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        String selection = "user_id = ? AND UPPER(TRIM(code)) = UPPER(TRIM(?))";
+        ArrayList<String> arguments = new ArrayList<>();
+        arguments.add(String.valueOf(userId));
+        arguments.add(code == null ? "" : code);
+
+        if (subjectIdExclu >= 0) {
+            selection += " AND id != ?";
+            arguments.add(String.valueOf(subjectIdExclu));
+        }
+
+        Cursor cursor = db.query(
+                "subjects",
+                new String[]{"id"},
+                selection,
+                arguments.toArray(new String[0]),
+                null,
+                null,
+                null
+        );
+        boolean existe = cursor.moveToFirst();
+        cursor.close();
+        return existe;
     }
 
     // Récupérer les matières actives d'un utilisateur
@@ -373,6 +436,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     // Modifier une matière
     public boolean modifierMatiere(Subject subject) {
 
+        if (codeMatiereExiste(
+                subject.getCode(), subject.getUserId(), subject.getId()
+        )) {
+            return false;
+        }
+
         SQLiteDatabase db = this.getWritableDatabase();
 
         ContentValues values = new ContentValues();
@@ -471,8 +540,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         values.put("title", task.getTitle());
         values.put("description", task.getDescription());
         values.put("due_date", task.getDueDate());
-        values.put("priority", task.getPriority());
-        values.put("status", task.getStatus());
+        values.put("priority", TaskValues.priorityForStorage(task.getPriority()));
+        values.put("status", TaskValues.statusForStorage(task.getStatus()));
         values.put("subject_id", task.getSubjectId());
         values.put("user_id", task.getUserId());
         values.put("is_archived", 0);
@@ -651,8 +720,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         values.put("title", task.getTitle());
         values.put("description", task.getDescription());
         values.put("due_date", task.getDueDate());
-        values.put("priority", task.getPriority());
-        values.put("status", task.getStatus());
+        values.put("priority", TaskValues.priorityForStorage(task.getPriority()));
+        values.put("status", TaskValues.statusForStorage(task.getStatus()));
         values.put("subject_id", task.getSubjectId());
 
         int resultat = db.update(
@@ -677,7 +746,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         ContentValues values = new ContentValues();
 
-        values.put("status", nouveauStatut);
+        values.put("status", TaskValues.statusForStorage(nouveauStatut));
 
         int resultat = db.update(
                 "tasks",

@@ -6,6 +6,8 @@ import android.os.Bundle;
 import android.content.res.ColorStateList;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -18,12 +20,10 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.gestioncomptes.models.Subject;
 import com.example.gestioncomptes.models.Task;
 
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Date;
-import java.util.Locale;
+import java.util.HashMap;
+import java.util.Map;
 
 public class TasksActivity extends AppCompatActivity {
 
@@ -35,9 +35,13 @@ public class TasksActivity extends AppCompatActivity {
     private TextView tvCountCompleted;
 
     private Button btnAddTask;
+    private Button btnToggleFilters;
+    private View filterOptions;
 
     private ChipGroup chipStatusFilter;
-    private ChipGroup chipSubjectFilter;
+    private AutoCompleteTextView dropdownSubjectFilter;
+    private int selectedSubjectId = 0;
+    private ChipGroup chipSortOrder;
 
     private DatabaseHelper databaseHelper;
     private TaskAdapter taskAdapter;
@@ -65,13 +69,25 @@ public class TasksActivity extends AppCompatActivity {
         tvCountCompleted = findViewById(R.id.tvCountCompleted);
 
         btnAddTask = findViewById(R.id.btnAddTask);
+        btnToggleFilters = findViewById(R.id.btnToggleFilters);
+        filterOptions = findViewById(R.id.filterOptions);
 
         chipStatusFilter = findViewById(R.id.chipStatusFilter);
-        chipSubjectFilter = findViewById(R.id.chipSubjectFilter);
+        dropdownSubjectFilter = findViewById(R.id.dropdownSubjectFilter);
+        chipSortOrder = findViewById(R.id.chipSortOrder);
 
         rvTasks.setLayoutManager(new LinearLayoutManager(this));
 
+        btnToggleFilters.setOnClickListener(v -> {
+            boolean show = filterOptions.getVisibility() != View.VISIBLE;
+            filterOptions.setVisibility(show ? View.VISIBLE : View.GONE);
+            btnToggleFilters.setText(show
+                    ? R.string.hide_filters
+                    : R.string.show_filters);
+        });
+
         configurerFiltreStatut();
+        configurerTri();
 
         if (userId != -1) {
             configurerFiltreMatiere();
@@ -115,23 +131,57 @@ public class TasksActivity extends AppCompatActivity {
         );
     }
 
+    private void configurerTri() {
+        int[] labels = {
+                R.string.task_sort_added,
+                R.string.task_sort_chronological,
+                R.string.task_sort_due_date
+        };
+
+        for (int i = 0; i < labels.length; i++) {
+            Chip chip = creerChipFiltre(getString(labels[i]), i);
+            chipSortOrder.addView(chip);
+            if (i == 0) chipSortOrder.check(chip.getId());
+        }
+        chipSortOrder.setOnCheckedStateChangeListener(
+                (group, checkedIds) -> filtrerTaches()
+        );
+    }
+
     private void configurerFiltreMatiere() {
         subjects = databaseHelper.getSubjectsByUserId(userId);
         if (subjects == null) subjects = new ArrayList<>();
 
-        Chip toutesLesMatieres = creerChipFiltre(
-                getString(R.string.filter_all_subjects), 0
-        );
-        chipSubjectFilter.addView(toutesLesMatieres);
-        chipSubjectFilter.check(toutesLesMatieres.getId());
+        ArrayList<String> subjectNames = new ArrayList<>();
+        Map<String, Integer> subjectIdsByLabel = new HashMap<>();
+        String allSubjectsLabel = getString(R.string.filter_all_subjects);
+        subjectNames.add(allSubjectsLabel);
+        subjectIdsByLabel.put(allSubjectsLabel, 0);
 
-        for (int i = 0; i < subjects.size(); i++) {
-            Chip chip = creerChipFiltre(subjects.get(i).getName(), i + 1);
-            chipSubjectFilter.addView(chip);
+        for (Subject subject : subjects) {
+            String label = subject.getName();
+            if (subjectIdsByLabel.containsKey(label)) {
+                label += " (" + subject.getCode() + ")";
+            }
+            subjectNames.add(label);
+            subjectIdsByLabel.put(label, subject.getId());
         }
-        chipSubjectFilter.setOnCheckedStateChangeListener(
-                (group, checkedIds) -> filtrerTaches()
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(
+                this, android.R.layout.simple_dropdown_item_1line, subjectNames
         );
+        dropdownSubjectFilter.setAdapter(adapter);
+        dropdownSubjectFilter.setThreshold(0);
+        dropdownSubjectFilter.setText(subjectNames.get(0), false);
+        dropdownSubjectFilter.setOnClickListener(v ->
+                dropdownSubjectFilter.showDropDown()
+        );
+        dropdownSubjectFilter.setOnItemClickListener((parent, view, position, id) -> {
+            String selectedLabel = (String) parent.getItemAtPosition(position);
+            Integer subjectId = subjectIdsByLabel.get(selectedLabel);
+            selectedSubjectId = subjectId == null ? 0 : subjectId;
+            filtrerTaches();
+        });
     }
 
     private Chip creerChipFiltre(String texte, int option) {
@@ -192,15 +242,15 @@ public class TasksActivity extends AppCompatActivity {
 
         for (Task task : allTasks) {
 
-            String status = task.getStatus();
+            String status = TaskValues.statusForStorage(task.getStatus());
 
-            if (getString(R.string.status_todo).equals(status)) {
+            if (TaskValues.STATUS_TODO.equals(status)) {
                 todo++;
 
-            } else if (getString(R.string.status_in_progress).equals(status)) {
+            } else if (TaskValues.STATUS_IN_PROGRESS.equals(status)) {
                 inProgress++;
 
-            } else if (getString(R.string.status_completed).equals(status)) {
+            } else if (TaskValues.STATUS_COMPLETED.equals(status)) {
                 completed++;
             }
         }
@@ -213,7 +263,7 @@ public class TasksActivity extends AppCompatActivity {
     private void filtrerTaches() {
 
         if (allTasks == null || chipStatusFilter == null
-                || chipSubjectFilter == null) {
+                || dropdownSubjectFilter == null || chipSortOrder == null) {
             return;
         }
 
@@ -227,11 +277,14 @@ public class TasksActivity extends AppCompatActivity {
         Chip selectedStatus = chipStatusFilter.findViewById(
                 chipStatusFilter.getCheckedChipId()
         );
-        Chip selectedSubject = chipSubjectFilter.findViewById(
-                chipSubjectFilter.getCheckedChipId()
+        int statusPosition = selectedStatus == null
+                ? 0
+                : (int) selectedStatus.getTag();
+        int subjectIdFilter = selectedSubjectId;
+        Chip selectedSort = chipSortOrder.findViewById(
+                chipSortOrder.getCheckedChipId()
         );
-        int statusPosition = selectedStatus == null ? 0 : (int) selectedStatus.getTag();
-        int subjectPosition = selectedSubject == null ? 0 : (int) selectedSubject.getTag();
+        int sortPosition = selectedSort == null ? 0 : (int) selectedSort.getTag();
 
         ArrayList<Task> filteredTasks = new ArrayList<>();
 
@@ -240,7 +293,7 @@ public class TasksActivity extends AppCompatActivity {
             boolean matchesStatus = false;
             boolean matchesSubject = false;
 
-            String status = task.getStatus();
+            String status = TaskValues.statusForStorage(task.getStatus());
 
             // Filtre par statut
             switch (statusPosition) {
@@ -250,71 +303,29 @@ public class TasksActivity extends AppCompatActivity {
                     break;
 
                 case 1:
-                    matchesStatus = getString(R.string.status_todo)
-                            .equals(status);
+                    matchesStatus = TaskValues.STATUS_TODO.equals(status);
                     break;
 
                 case 2:
-                    matchesStatus = getString(R.string.status_in_progress)
-                            .equals(status);
+                    matchesStatus = TaskValues.STATUS_IN_PROGRESS.equals(status);
                     break;
 
                 case 3:
-                    matchesStatus = getString(R.string.status_completed)
-                            .equals(status);
+                    matchesStatus = TaskValues.STATUS_COMPLETED.equals(status);
                     break;
             }
 
             // Filtre par matière
-            if (subjectPosition == 0) {
-
-                matchesSubject = true;
-
-            } else if (subjectPosition > 0
-                    && subjectPosition <= subjects.size()) {
-
-                int selectedSubjectId =
-                        subjects.get(subjectPosition - 1).getId();
-
-                matchesSubject =
-                        task.getSubjectId() == selectedSubjectId;
-            }
+            matchesSubject = subjectIdFilter == 0
+                    || task.getSubjectId() == subjectIdFilter;
 
             if (matchesStatus && matchesSubject) {
                 filteredTasks.add(task);
             }
         }
 
-        // Tri par date limite croissante
-        Collections.sort(filteredTasks, (task1, task2) -> {
-
-            SimpleDateFormat format =
-                    new SimpleDateFormat("yyyy-MM-dd", Locale.ROOT);
-
-            format.setLenient(false);
-
-            try {
-                Date date1 = format.parse(task1.getDueDate());
-                Date date2 = format.parse(task2.getDueDate());
-
-                if (date1 == null && date2 == null) {
-                    return 0;
-                }
-
-                if (date1 == null) {
-                    return 1;
-                }
-
-                if (date2 == null) {
-                    return -1;
-                }
-
-                return date1.compareTo(date2);
-
-            } catch (ParseException e) {
-                return 0;
-            }
-        });
+        Collections.sort(filteredTasks,
+                (task1, task2) -> comparerTaches(task1, task2, sortPosition));
 
         // Affichage des résultats
         if (filteredTasks.isEmpty()) {
@@ -331,5 +342,29 @@ public class TasksActivity extends AppCompatActivity {
             taskAdapter = new TaskAdapter(filteredTasks, userId);
             rvTasks.setAdapter(taskAdapter);
         }
+    }
+
+    private int comparerTaches(Task first, Task second, int sortPosition) {
+        if (sortPosition == 0) {
+            return Integer.compare(second.getId(), first.getId());
+        }
+        if (sortPosition == 1) {
+            return Integer.compare(first.getId(), second.getId());
+        }
+
+        String date1 = first.getDueDate();
+        String date2 = second.getDueDate();
+        boolean hasDate1 = date1 != null && !date1.trim().isEmpty();
+        boolean hasDate2 = date2 != null && !date2.trim().isEmpty();
+        if (!hasDate1 && !hasDate2) {
+            return Integer.compare(second.getId(), first.getId());
+        }
+        if (!hasDate1) return 1;
+        if (!hasDate2) return -1;
+
+        int dateComparison = date1.compareTo(date2);
+        return dateComparison != 0
+                ? dateComparison
+                : Integer.compare(second.getId(), first.getId());
     }
 }

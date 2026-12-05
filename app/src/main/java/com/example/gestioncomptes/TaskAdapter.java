@@ -68,11 +68,15 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
         holder.tvPriority.setText(
                 holder.itemView.getContext().getString(
                         R.string.task_priority_label,
-                        task.getPriority()
+                        TaskValues.priorityForDisplay(
+                                holder.itemView.getContext(), task.getPriority()
+                        )
                 )
         );
 
-        holder.tvStatus.setText(task.getStatus());
+        holder.tvStatus.setText(TaskValues.statusForDisplay(
+                holder.itemView.getContext(), task.getStatus()
+        ));
         appliquerCouleurPriorite(holder.tvPriority, task.getPriority());
         appliquerCouleurStatut(holder.tvStatus, task.getStatus());
 
@@ -119,19 +123,17 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
     }
 
     private void appliquerCouleurPriorite(TextView badge, String priority) {
-        String low = badge.getContext().getString(R.string.priority_low);
-        String medium = badge.getContext().getString(R.string.priority_medium);
-        String high = badge.getContext().getString(R.string.priority_high);
+        String storedPriority = TaskValues.priorityForStorage(priority);
         int background;
         int foreground;
 
-        if (low.equals(priority)) {
+        if (TaskValues.PRIORITY_LOW.equals(storedPriority)) {
             background = R.color.success_surface;
             foreground = R.color.success;
-        } else if (medium.equals(priority)) {
+        } else if (TaskValues.PRIORITY_MEDIUM.equals(storedPriority)) {
             background = R.color.warning_surface;
             foreground = R.color.warning;
-        } else if (high.equals(priority)) {
+        } else if (TaskValues.PRIORITY_HIGH.equals(storedPriority)) {
             background = R.color.error_surface;
             foreground = R.color.subject_delete;
         } else {
@@ -142,18 +144,17 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
     }
 
     private void appliquerCouleurStatut(TextView badge, String status) {
-        String todo = badge.getContext().getString(R.string.status_todo);
-        String inProgress = badge.getContext().getString(R.string.status_in_progress);
+        String storedStatus = TaskValues.statusForStorage(status);
         int background;
         int foreground;
 
-        if (todo.equals(status)) {
+        if (TaskValues.STATUS_TODO.equals(storedStatus)) {
             background = R.color.brand_primary_light;
             foreground = R.color.brand_primary;
-        } else if (inProgress.equals(status)) {
+        } else if (TaskValues.STATUS_IN_PROGRESS.equals(storedStatus)) {
             background = R.color.warning_surface;
             foreground = R.color.warning;
-        } else if (badge.getContext().getString(R.string.status_completed).equals(status)) {
+        } else if (TaskValues.STATUS_COMPLETED.equals(storedStatus)) {
             background = R.color.success_surface;
             foreground = R.color.success;
         } else {
@@ -182,8 +183,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
 
         String status = task.getStatus();
 
-        if (view.getContext().getString(R.string.status_completed)
-                .equals(status)) {
+        if (TaskValues.STATUS_COMPLETED.equals(TaskValues.statusForStorage(status))) {
             return false;
         }
 

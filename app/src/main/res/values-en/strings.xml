@@ -270,4 +270,14 @@
     <string name="filter_by_subject">Filter by subject</string>
     <string name="filter_all_subjects">All subjects</string>
     <string name="task_overdue_label">Overdue — Due date: %1$s</string>
+    <string name="subject_code_duplicate">This course code is already in use.</string>
+    <string name="task_status_reversal_title">Confirm status change</string>
+    <string name="task_status_reversal_message">Do you really want to move this task back to “%1$s”?</string>
+    <string name="confirm">Confirm</string>
+    <string name="sort_tasks_by">Sort by</string>
+    <string name="task_sort_added">Recently added</string>
+    <string name="task_sort_chronological">Chronological</string>
+    <string name="task_sort_due_date">Nearest due date</string>
+    <string name="show_filters">Show filters</string>
+    <string name="hide_filters">Hide filters</string>
 </resources>

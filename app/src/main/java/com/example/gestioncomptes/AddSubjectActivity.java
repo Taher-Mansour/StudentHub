@@ -131,6 +131,14 @@ public class AddSubjectActivity extends AppCompatActivity {
             return;
         }
 
+        etSubjectCode.setError(null);
+        int excludedSubjectId = modeModification ? subjectId : -1;
+        if (databaseHelper.codeMatiereExiste(code, userId, excludedSubjectId)) {
+            etSubjectCode.setError(getString(R.string.subject_code_duplicate));
+            etSubjectCode.requestFocus();
+            return;
+        }
+
         Subject subject = new Subject(
                 name,
                 code,

@@ -188,11 +188,10 @@ public class TaskDetailsActivity extends AppCompatActivity {
     }
 
     private void selectionnerPriorite(String priority) {
-
+        String displayPriority = TaskValues.priorityForDisplay(this, priority);
         for (int i = 0; i < spTaskPriority.getCount(); i++) {
-
             if (spTaskPriority.getItemAtPosition(i)
-                    .toString().equals(priority)) {
+                    .toString().equals(displayPriority)) {
 
                 spTaskPriority.setSelection(i);
                 return;
@@ -201,11 +200,10 @@ public class TaskDetailsActivity extends AppCompatActivity {
     }
 
     private void selectionnerStatut(String status) {
-
+        String displayStatus = TaskValues.statusForDisplay(this, status);
         for (int i = 0; i < spTaskStatus.getCount(); i++) {
-
             if (spTaskStatus.getItemAtPosition(i)
-                    .toString().equals(status)) {
+                    .toString().equals(displayStatus)) {
 
                 spTaskStatus.setSelection(i);
                 return;
@@ -356,11 +354,8 @@ public class TaskDetailsActivity extends AppCompatActivity {
     }
 
     private void modifierTache() {
-
         String title = etTaskTitle.getText().toString().trim();
-
-        String description =
-                etTaskDescription.getText().toString().trim();
+        String description = etTaskDescription.getText().toString().trim();
 
         if (title.isEmpty()) {
             etTaskTitle.setError(getString(R.string.task_title_required));
@@ -369,73 +364,72 @@ public class TaskDetailsActivity extends AppCompatActivity {
         }
 
         if (dueDate == null || dueDate.isEmpty()) {
-            Toast.makeText(
-                    this,
-                    R.string.select_date,
-                    Toast.LENGTH_SHORT
-            ).show();
+            Toast.makeText(this, R.string.select_date, Toast.LENGTH_SHORT).show();
             return;
         }
 
         if (subjects == null || subjects.isEmpty()) {
-            Toast.makeText(
-                    this,
-                    R.string.no_subjects_available,
-                    Toast.LENGTH_SHORT
-            ).show();
+            Toast.makeText(this, R.string.no_subjects_available, Toast.LENGTH_SHORT).show();
             return;
         }
 
-        int selectedSubjectPosition =
-                spTaskSubject.getSelectedItemPosition();
-
-        if (selectedSubjectPosition < 0 ||
-                selectedSubjectPosition >= subjects.size()) {
-
-            Toast.makeText(
-                    this,
-                    R.string.select_subject,
-                    Toast.LENGTH_SHORT
-            ).show();
-
+        int selectedSubjectPosition = spTaskSubject.getSelectedItemPosition();
+        if (selectedSubjectPosition < 0 || selectedSubjectPosition >= subjects.size()) {
+            Toast.makeText(this, R.string.select_subject, Toast.LENGTH_SHORT).show();
             return;
         }
 
         Subject subject = subjects.get(selectedSubjectPosition);
+        String priority = spTaskPriority.getSelectedItem().toString();
+        String newStatus = spTaskStatus.getSelectedItem().toString();
 
+        if (estRetourEnArriere(task.getStatus(), newStatus)) {
+            new AlertDialog.Builder(this)
+                    .setTitle(R.string.task_status_reversal_title)
+                    .setMessage(getString(R.string.task_status_reversal_message, newStatus))
+                    .setNegativeButton(R.string.cancel, (dialog, which) -> dialog.dismiss())
+                    .setPositiveButton(R.string.confirm, (dialog, which) ->
+                            enregistrerModifications(title, description, subject, priority, newStatus))
+                    .show();
+            return;
+        }
+
+        enregistrerModifications(title, description, subject, priority, newStatus);
+    }
+
+    private boolean estRetourEnArriere(String ancienStatut, String nouveauStatut) {
+        int ancienOrdre = ordreStatut(ancienStatut);
+        int nouvelOrdre = ordreStatut(nouveauStatut);
+        return ancienOrdre >= 0 && nouvelOrdre >= 0 && nouvelOrdre < ancienOrdre;
+    }
+
+    private int ordreStatut(String status) {
+        return TaskValues.statusOrder(status);
+    }
+
+    private void enregistrerModifications(
+            String title,
+            String description,
+            Subject subject,
+            String priority,
+            String status
+    ) {
+        String ancienStatut = task.getStatus();
         task.setTitle(title);
         task.setDescription(description);
         task.setDueDate(dueDate);
-
-        task.setPriority(
-                spTaskPriority.getSelectedItem().toString()
-        );
-
-        task.setStatus(
-                spTaskStatus.getSelectedItem().toString()
-        );
-
+        task.setPriority(priority);
+        task.setStatus(status);
         task.setSubjectId(subject.getId());
 
         boolean success = databaseHelper.modifierTache(task);
-
         if (success) {
-
-            Toast.makeText(
-                    this,
-                    R.string.task_updated,
-                    Toast.LENGTH_SHORT
-            ).show();
-
+            Toast.makeText(this, R.string.task_updated, Toast.LENGTH_SHORT).show();
             finish();
-
         } else {
-
-            Toast.makeText(
-                    this,
-                    R.string.task_update_error,
-                    Toast.LENGTH_SHORT
-            ).show();
+            task.setStatus(ancienStatut);
+            Toast.makeText(this, R.string.task_update_error, Toast.LENGTH_SHORT).show();
         }
     }
+
 }

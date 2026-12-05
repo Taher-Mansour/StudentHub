@@ -272,4 +272,14 @@
     <string name="filter_by_subject">Filtrer par matière</string>
     <string name="filter_all_subjects">Toutes les matières</string>
     <string name="task_overdue_label">En retard — Date limite : %1$s</string>
+    <string name="subject_code_duplicate">Ce code de cours est déjà utilisé.</string>
+    <string name="task_status_reversal_title">Confirmer le changement de statut</string>
+    <string name="task_status_reversal_message">Voulez-vous vraiment remettre cette tâche à l’état « %1$s » ?</string>
+    <string name="confirm">Confirmer</string>
+    <string name="sort_tasks_by">Trier par</string>
+    <string name="task_sort_added">Ajout récent</string>
+    <string name="task_sort_chronological">Chronologique</string>
+    <string name="task_sort_due_date">Échéance la plus proche</string>
+    <string name="show_filters">Afficher les filtres</string>
+    <string name="hide_filters">Masquer les filtres</string>
 </resources>
