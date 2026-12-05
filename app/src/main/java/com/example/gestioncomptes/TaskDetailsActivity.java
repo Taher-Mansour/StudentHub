@@ -32,7 +32,7 @@ public class TaskDetailsActivity extends AppCompatActivity {
     private Spinner spTaskStatus;
 
     private Button btnUpdateTask;
-    private Button btnDeleteTask;
+    private Button btnArchiveTask;
     private Button btnBackTask;
 
     private DatabaseHelper databaseHelper;
@@ -91,7 +91,7 @@ public class TaskDetailsActivity extends AppCompatActivity {
         spTaskStatus = findViewById(R.id.spTaskStatus);
 
         btnUpdateTask = findViewById(R.id.btnUpdateTask);
-        btnDeleteTask = findViewById(R.id.btnDeleteTask);
+        btnArchiveTask = findViewById(R.id.btnArchiveTask);
         btnBackTask = findViewById(R.id.btnBackTask);
     }
 
@@ -270,22 +270,21 @@ public class TaskDetailsActivity extends AppCompatActivity {
 
         btnUpdateTask.setOnClickListener(v -> modifierTache());
 
-        btnDeleteTask.setOnClickListener(v -> confirmerSuppression());
+        btnArchiveTask.setOnClickListener(v -> confirmerArchivage());
 
         btnBackTask.setOnClickListener(v -> finish());
     }
 
-    private void confirmerSuppression() {
+    private void confirmerArchivage() {
 
         AlertDialog dialog = new AlertDialog.Builder(this)
-                .setTitle(R.string.delete_task_title)
-                .setMessage(R.string.delete_task_message)
-                .setNegativeButton(R.string.cancel, (dialogInterface, which) -> {
-                    dialogInterface.dismiss();
-                })
-                .setPositiveButton(R.string.delete, (dialogInterface, which) -> {
+                .setTitle(R.string.archive_task_title)
+                .setMessage(R.string.archive_task_message)
+                .setNegativeButton(R.string.cancel, (dialogInterface, which) ->
+                        dialogInterface.dismiss())
+                .setPositiveButton(R.string.archive, (dialogInterface, which) -> {
 
-                    boolean resultat = databaseHelper.supprimerTache(
+                    boolean resultat = databaseHelper.archiverTache(
                             taskId,
                             userId
                     );
@@ -294,7 +293,7 @@ public class TaskDetailsActivity extends AppCompatActivity {
 
                         Toast.makeText(
                                 this,
-                                R.string.task_deleted,
+                                R.string.task_archived,
                                 Toast.LENGTH_SHORT
                         ).show();
 
@@ -304,7 +303,7 @@ public class TaskDetailsActivity extends AppCompatActivity {
 
                         Toast.makeText(
                                 this,
-                                R.string.task_delete_error,
+                                R.string.task_archive_error,
                                 Toast.LENGTH_SHORT
                         ).show();
                     }
@@ -349,7 +348,7 @@ public class TaskDetailsActivity extends AppCompatActivity {
                     .setTextColor(Color.parseColor("#1565C0"));
 
             dialog.getButton(AlertDialog.BUTTON_POSITIVE)
-                    .setTextColor(Color.parseColor("#C62828"));
+                    .setTextColor(Color.parseColor("#D97706"));
         });
 
         dialog.show();

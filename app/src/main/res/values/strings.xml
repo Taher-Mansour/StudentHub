@@ -239,4 +239,32 @@
     <string name="task_delete_error">Erreur lors de la suppression.</string>
     <string name="add_task">+ Ajouter une tâche</string>
 
+    <string name="archive">Archiver</string>
+    <string name="archive_subject">Archiver cette matière</string>
+    <string name="archive_subject_title">Archiver cette matière ?</string>
+    <string name="archive_subject_message">Cette matière et ses tâches seront déplacées dans les archives. Aucune donnée ne sera supprimée.</string>
+    <string name="subject_archived">Matière archivée avec succès.</string>
+    <string name="subject_archive_error">Erreur lors de l\'archivage.</string>
+    <string name="archive_task">Archiver cette tâche</string>
+    <string name="archive_task_title">Archiver cette tâche ?</string>
+    <string name="archive_task_message">Cette tâche sera déplacée dans les archives. Aucune donnée ne sera supprimée.</string>
+    <string name="task_archived">Tâche archivée avec succès.</string>
+    <string name="task_archive_error">Erreur lors de l\'archivage.</string>
+    <string name="archives_title">Mes archives</string>
+    <string name="archived_subjects">Matières archivées</string>
+    <string name="archived_tasks">Tâches archivées</string>
+    <string name="no_archived_subjects">Aucune matière archivée.</string>
+    <string name="no_archived_tasks">Aucune tâche archivée.</string>
+    <string name="restore">Restaurer</string>
+    <string name="subject_restored">Matière restaurée avec succès.</string>
+    <string name="subject_restore_error">Erreur lors de la restauration de la matière.</string>
+    <string name="task_restored">Tâche restaurée avec succès.</string>
+    <string name="task_restore_error">Erreur lors de la restauration de la tâche.</string>
+    <string name="open_archives">Mes archives</string>
+
+    <string name="archives_subtitle">Retrouvez vos matières et tâches archivées.</string>
+    <string name="archived_subjects_description">Vos anciennes matières</string>
+    <string name="archived_tasks_description">Vos tâches mises de côté</string>
+    <string name="archives_information">Vos données sont conservées. Vous pouvez les restaurer à tout moment.</string>
+
 </resources>

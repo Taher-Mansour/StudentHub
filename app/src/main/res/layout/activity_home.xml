@@ -98,13 +98,14 @@
 
             </LinearLayout>
 
-            <!-- Statistiques -->
+            <!-- Statistiques dynamiques -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:layout_marginTop="20dp">
 
+                <!-- Nombre de matières -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="95dp"
@@ -116,9 +117,10 @@
                     android:elevation="2dp">
 
                     <TextView
+                        android:id="@+id/tvNombreMatieres"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="05"
+                        android:text="0"
                         android:textColor="#1565C0"
                         android:textSize="26sp"
                         android:textStyle="bold" />
@@ -132,6 +134,7 @@
 
                 </LinearLayout>
 
+                <!-- Nombre de tâches restantes -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="95dp"
@@ -143,9 +146,10 @@
                     android:elevation="2dp">
 
                     <TextView
+                        android:id="@+id/tvTachesRestantes"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="03"
+                        android:text="0"
                         android:textColor="#1565C0"
                         android:textSize="26sp"
                         android:textStyle="bold" />
@@ -192,7 +196,7 @@
 
             </LinearLayout>
 
-            <!-- Conteneur dynamique des matières -->
+            <!-- Matières dynamiques -->
             <LinearLayout
                 android:id="@+id/llMatieresContainer"
                 android:layout_width="match_parent"
@@ -233,116 +237,15 @@
 
             </LinearLayout>
 
-            <!-- Liste des tâches -->
+            <!-- Tâches dynamiques -->
             <LinearLayout
+                android:id="@+id/llTachesContainer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:background="@drawable/bg_home_card"
                 android:elevation="2dp"
-                android:padding="16dp">
-
-                <!-- Tâche 1 -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <View
-                        android:layout_width="9dp"
-                        android:layout_height="9dp"
-                        android:background="@drawable/bg_home_dot" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical"
-                        android:layout_marginStart="12dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/finish_android_lab"
-                            android:textColor="#172B4D"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="@string/mobile_development"
-                            android:textColor="#68778D"
-                            android:textSize="12sp" />
-
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/in_progress"
-                        android:textColor="#1565C0"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
-
-                </LinearLayout>
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginVertical="13dp"
-                    android:background="#E8EDF5" />
-
-                <!-- Tâche 2 -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <View
-                        android:layout_width="9dp"
-                        android:layout_height="9dp"
-                        android:background="@drawable/bg_home_dot" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical"
-                        android:layout_marginStart="12dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/review_sql_queries"
-                            android:textColor="#172B4D"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="@string/databases"
-                            android:textColor="#68778D"
-                            android:textSize="12sp" />
-
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/to_do"
-                        android:textColor="#68778D"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
-
-                </LinearLayout>
-
-            </LinearLayout>
+                android:padding="16dp" />
 
             <!-- Section Prochaines échéances -->
             <LinearLayout
@@ -375,140 +278,15 @@
 
             </LinearLayout>
 
-            <!-- Liste des échéances -->
+            <!-- Échéances dynamiques -->
             <LinearLayout
+                android:id="@+id/llEcheancesContainer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:background="@drawable/bg_home_card"
                 android:elevation="2dp"
-                android:padding="16dp">
-
-                <!-- Échéance 1 -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical">
-
-                    <LinearLayout
-                        android:layout_width="55dp"
-                        android:layout_height="60dp"
-                        android:gravity="center"
-                        android:orientation="vertical"
-                        android:background="@drawable/bg_home_date">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="15"
-                            android:textColor="#1565C0"
-                            android:textSize="22sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/june"
-                            android:textColor="#68778D"
-                            android:textSize="10sp"
-                            android:textStyle="bold" />
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical"
-                        android:layout_marginStart="14dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/android_project_submission"
-                            android:textColor="#172B4D"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="5dp"
-                            android:text="@string/mobile_development"
-                            android:textColor="#68778D"
-                            android:textSize="12sp" />
-
-                    </LinearLayout>
-
-                </LinearLayout>
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginVertical="13dp"
-                    android:background="#E8EDF5" />
-
-                <!-- Échéance 2 -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical">
-
-                    <LinearLayout
-                        android:layout_width="55dp"
-                        android:layout_height="60dp"
-                        android:gravity="center"
-                        android:orientation="vertical"
-                        android:background="@drawable/bg_home_date">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="20"
-                            android:textColor="#1565C0"
-                            android:textSize="22sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/june"
-                            android:textColor="#68778D"
-                            android:textSize="10sp"
-                            android:textStyle="bold" />
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical"
-                        android:layout_marginStart="14dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/database_exam"
-                            android:textColor="#172B4D"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="5dp"
-                            android:text="@string/databases"
-                            android:textColor="#68778D"
-                            android:textSize="12sp" />
-
-                    </LinearLayout>
-
-                </LinearLayout>
-
-            </LinearLayout>
+                android:padding="16dp" />
 
         </LinearLayout>
 
@@ -553,6 +331,18 @@
             android:text="@string/tasks"
             android:textColor="#68778D"
             android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/navArchives"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/open_archives"
+            android:textColor="#68778D"
+            android:textSize="12sp"
+            android:clickable="true"
+            android:focusable="true" />
 
         <TextView
             android:id="@+id/navProfil"

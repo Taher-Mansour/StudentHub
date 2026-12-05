@@ -119,13 +119,14 @@
             android:backgroundTint="#1565C0" />
 
         <Button
-            android:id="@+id/btnDeleteTask"
+            android:id="@+id/btnArchiveTask"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/delete"
+            android:text="@string/archive_task"
             android:textAllCaps="false"
             android:layout_marginTop="8dp"
-            android:backgroundTint="#C62828" />
+            android:backgroundTint="#FFF3E0"
+            android:textColor="#D97706" />
 
         <Button
             android:id="@+id/btnBackTask"

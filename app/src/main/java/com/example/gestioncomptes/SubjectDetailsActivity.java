@@ -21,7 +21,7 @@ public class SubjectDetailsActivity extends AppCompatActivity {
     private TextView tvDetailDescription;
 
     private Button btnEditSubject;
-    private Button btnDeleteSubject;
+    private Button btnArchiveSubject;
 
     private DatabaseHelper databaseHelper;
 
@@ -41,7 +41,7 @@ public class SubjectDetailsActivity extends AppCompatActivity {
         tvDetailDescription = findViewById(R.id.tvDetailDescription);
 
         btnEditSubject = findViewById(R.id.btnEditSubject);
-        btnDeleteSubject = findViewById(R.id.btnDeleteSubject);
+        btnArchiveSubject = findViewById(R.id.btnArchiveSubject);
 
         databaseHelper = new DatabaseHelper(this);
 
@@ -62,7 +62,7 @@ public class SubjectDetailsActivity extends AppCompatActivity {
         chargerDetails();
 
         btnEditSubject.setOnClickListener(v -> modifierMatiere());
-        btnDeleteSubject.setOnClickListener(v -> confirmerSuppression());
+        btnArchiveSubject.setOnClickListener(v -> confirmerArchivage());
     }
 
     @Override
@@ -112,17 +112,17 @@ public class SubjectDetailsActivity extends AppCompatActivity {
         tvDetailDescription.setText(description);
     }
 
-    private void confirmerSuppression() {
+    private void confirmerArchivage() {
 
         AlertDialog dialog = new AlertDialog.Builder(this)
-                .setTitle(R.string.delete_subject_title)
-                .setMessage(R.string.delete_subject_message)
+                .setTitle(R.string.archive_subject_title)
+                .setMessage(R.string.archive_subject_message)
                 .setNegativeButton(R.string.cancel, (dialogInterface, which) -> {
                     dialogInterface.dismiss();
                 })
-                .setPositiveButton(R.string.delete, (dialogInterface, which) -> {
+                .setPositiveButton(R.string.archive, (dialogInterface, which) -> {
 
-                    boolean resultat = databaseHelper.supprimerMatiere(
+                    boolean resultat = databaseHelper.archiverMatiere(
                             subjectId,
                             userId
                     );
@@ -130,7 +130,7 @@ public class SubjectDetailsActivity extends AppCompatActivity {
                     if (resultat) {
                         Toast.makeText(
                                 this,
-                                R.string.subject_deleted,
+                                R.string.subject_archived,
                                 Toast.LENGTH_SHORT
                         ).show();
 
@@ -139,7 +139,7 @@ public class SubjectDetailsActivity extends AppCompatActivity {
                     } else {
                         Toast.makeText(
                                 this,
-                                R.string.subject_delete_error,
+                                R.string.subject_archive_error,
                                 Toast.LENGTH_SHORT
                         ).show();
                     }
@@ -184,7 +184,7 @@ public class SubjectDetailsActivity extends AppCompatActivity {
                     .setTextColor(Color.parseColor("#1565C0"));
 
             dialog.getButton(AlertDialog.BUTTON_POSITIVE)
-                    .setTextColor(Color.parseColor("#C62828"));
+                    .setTextColor(Color.parseColor("#D97706"));
         });
 
         dialog.show();

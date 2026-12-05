@@ -17,7 +17,7 @@ import java.util.ArrayList;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "gestion_comptes.db";
-    private static final int DATABASE_VERSION = 3;
+    private static final int DATABASE_VERSION = 4;
 
     public DatabaseHelper(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
@@ -30,7 +30,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     @Override
     public void onCreate(SQLiteDatabase db) {
 
-        // Table des utilisateurs
         String CREATE_USERS_TABLE = "CREATE TABLE users (" +
                 "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "nom TEXT NOT NULL, " +
@@ -41,10 +40,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         db.execSQL(CREATE_USERS_TABLE);
 
-        // Table des matières
         createSubjectsTable(db);
-
-        // Table des tâches
         createTasksTable(db);
     }
 
@@ -57,7 +53,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "code TEXT NOT NULL, " +
                 "teacher TEXT, " +
                 "description TEXT, " +
-                "user_id INTEGER NOT NULL" +
+                "user_id INTEGER NOT NULL, " +
+                "is_archived INTEGER NOT NULL DEFAULT 0" +
                 ")";
 
         db.execSQL(CREATE_SUBJECTS_TABLE);
@@ -74,7 +71,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "priority TEXT, " +
                 "status TEXT, " +
                 "subject_id INTEGER NOT NULL, " +
-                "user_id INTEGER NOT NULL" +
+                "user_id INTEGER NOT NULL, " +
+                "is_archived INTEGER NOT NULL DEFAULT 0" +
                 ")";
 
         db.execSQL(CREATE_TASKS_TABLE);
@@ -95,6 +93,19 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         if (oldVersion < 3) {
             createTasksTable(db);
+        }
+
+        if (oldVersion < 4) {
+
+            db.execSQL(
+                    "ALTER TABLE subjects ADD COLUMN " +
+                            "is_archived INTEGER NOT NULL DEFAULT 0"
+            );
+
+            db.execSQL(
+                    "ALTER TABLE tasks ADD COLUMN " +
+                            "is_archived INTEGER NOT NULL DEFAULT 0"
+            );
         }
     }
 
@@ -221,13 +232,14 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         values.put("teacher", subject.getTeacher());
         values.put("description", subject.getDescription());
         values.put("user_id", subject.getUserId());
+        values.put("is_archived", 0);
 
         long resultat = db.insert("subjects", null, values);
 
         return resultat != -1;
     }
 
-    // Récupérer les matières d'un utilisateur
+    // Récupérer les matières actives d'un utilisateur
     public ArrayList<Subject> getSubjectsByUserId(int userId) {
 
         ArrayList<Subject> subjects = new ArrayList<>();
@@ -244,7 +256,50 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         "description",
                         "user_id"
                 },
-                "user_id = ?",
+                "user_id = ? AND is_archived = 0",
+                new String[]{String.valueOf(userId)},
+                null,
+                null,
+                "name ASC"
+        );
+
+        while (cursor.moveToNext()) {
+
+            Subject subject = new Subject(
+                    cursor.getInt(cursor.getColumnIndexOrThrow("id")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("name")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("code")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("teacher")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("description")),
+                    cursor.getInt(cursor.getColumnIndexOrThrow("user_id"))
+            );
+
+            subjects.add(subject);
+        }
+
+        cursor.close();
+
+        return subjects;
+    }
+
+    // Récupérer les matières archivées d'un utilisateur
+    public ArrayList<Subject> getArchivedSubjectsByUserId(int userId) {
+
+        ArrayList<Subject> subjects = new ArrayList<>();
+
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        Cursor cursor = db.query(
+                "subjects",
+                new String[]{
+                        "id",
+                        "name",
+                        "code",
+                        "teacher",
+                        "description",
+                        "user_id"
+                },
+                "user_id = ? AND is_archived = 1",
                 new String[]{String.valueOf(userId)},
                 null,
                 null,
@@ -340,7 +395,51 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return resultat > 0;
     }
 
-    // Supprimer une matière
+    // Archiver une matière
+    public boolean archiverMatiere(int subjectId,
+                                   int userId) {
+
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        ContentValues values = new ContentValues();
+        values.put("is_archived", 1);
+
+        int resultat = db.update(
+                "subjects",
+                values,
+                "id = ? AND user_id = ? AND is_archived = 0",
+                new String[]{
+                        String.valueOf(subjectId),
+                        String.valueOf(userId)
+                }
+        );
+
+        return resultat > 0;
+    }
+
+    // Restaurer une matière
+    public boolean restaurerMatiere(int subjectId,
+                                    int userId) {
+
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        ContentValues values = new ContentValues();
+        values.put("is_archived", 0);
+
+        int resultat = db.update(
+                "subjects",
+                values,
+                "id = ? AND user_id = ? AND is_archived = 1",
+                new String[]{
+                        String.valueOf(subjectId),
+                        String.valueOf(userId)
+                }
+        );
+
+        return resultat > 0;
+    }
+
+    // Ancienne méthode de suppression définitive
     public boolean supprimerMatiere(int subjectId,
                                     int userId) {
 
@@ -376,13 +475,15 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         values.put("status", task.getStatus());
         values.put("subject_id", task.getSubjectId());
         values.put("user_id", task.getUserId());
+        values.put("is_archived", 0);
 
         long resultat = db.insert("tasks", null, values);
 
         return resultat != -1;
     }
 
-    // Récupérer les tâches d'un utilisateur
+    // Récupérer les tâches actives d'un utilisateur
+    // La matière associée doit également être active
     public ArrayList<Task> getTasksByUserId(int userId) {
 
         ArrayList<Task> tasks = new ArrayList<>();
@@ -401,8 +502,70 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         "subject_id",
                         "user_id"
                 },
-                "user_id = ?",
-                new String[]{String.valueOf(userId)},
+                "user_id = ? AND is_archived = 0 " +
+                        "AND subject_id IN (" +
+                        "SELECT id FROM subjects " +
+                        "WHERE user_id = ? AND is_archived = 0)",
+                new String[]{
+                        String.valueOf(userId),
+                        String.valueOf(userId)
+                },
+                null,
+                null,
+                "due_date ASC"
+        );
+
+        while (cursor.moveToNext()) {
+
+            Task task = new Task(
+                    cursor.getInt(cursor.getColumnIndexOrThrow("id")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("title")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("description")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("due_date")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("priority")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("status")),
+                    cursor.getInt(cursor.getColumnIndexOrThrow("subject_id")),
+                    cursor.getInt(cursor.getColumnIndexOrThrow("user_id"))
+            );
+
+            tasks.add(task);
+        }
+
+        cursor.close();
+
+        return tasks;
+    }
+
+    // Récupérer les tâches archivées individuellement
+    // ou appartenant à une matière archivée
+    public ArrayList<Task> getArchivedTasksByUserId(int userId) {
+
+        ArrayList<Task> tasks = new ArrayList<>();
+
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        Cursor cursor = db.query(
+                "tasks",
+                new String[]{
+                        "id",
+                        "title",
+                        "description",
+                        "due_date",
+                        "priority",
+                        "status",
+                        "subject_id",
+                        "user_id"
+                },
+                "user_id = ? AND (" +
+                        "is_archived = 1 OR " +
+                        "subject_id IN (" +
+                        "SELECT id FROM subjects " +
+                        "WHERE user_id = ? AND is_archived = 1" +
+                        "))",
+                new String[]{
+                        String.valueOf(userId),
+                        String.valueOf(userId)
+                },
                 null,
                 null,
                 "due_date ASC"
@@ -529,7 +692,51 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return resultat > 0;
     }
 
-    // Supprimer une tâche
+    // Archiver une tâche individuellement
+    public boolean archiverTache(int taskId,
+                                 int userId) {
+
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        ContentValues values = new ContentValues();
+        values.put("is_archived", 1);
+
+        int resultat = db.update(
+                "tasks",
+                values,
+                "id = ? AND user_id = ? AND is_archived = 0",
+                new String[]{
+                        String.valueOf(taskId),
+                        String.valueOf(userId)
+                }
+        );
+
+        return resultat > 0;
+    }
+
+    // Restaurer une tâche
+    public boolean restaurerTache(int taskId,
+                                  int userId) {
+
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        ContentValues values = new ContentValues();
+        values.put("is_archived", 0);
+
+        int resultat = db.update(
+                "tasks",
+                values,
+                "id = ? AND user_id = ? AND is_archived = 1",
+                new String[]{
+                        String.valueOf(taskId),
+                        String.valueOf(userId)
+                }
+        );
+
+        return resultat > 0;
+    }
+
+    // Ancienne méthode de suppression définitive
     public boolean supprimerTache(int taskId,
                                   int userId) {
 

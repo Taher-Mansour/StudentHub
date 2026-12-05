@@ -166,15 +166,15 @@
             android:textStyle="bold" />
 
         <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btnDeleteSubject"
+            android:id="@+id/btnArchiveSubject"
             android:layout_width="match_parent"
             android:layout_height="54dp"
             android:layout_marginTop="12dp"
-            android:backgroundTint="#FCE8E8"
+            android:backgroundTint="#FFF3E0"
             android:stateListAnimator="@null"
-            android:text="@string/delete_subject"
+            android:text="@string/archive_subject"
             android:textAllCaps="false"
-            android:textColor="#C62828"
+            android:textColor="#D97706"
             android:textSize="15sp"
             android:textStyle="bold" />
 
