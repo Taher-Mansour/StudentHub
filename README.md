@@ -49,3 +49,15 @@ Le projet contient principalement :
 - `res/values/` : ressources françaises.
 - `res/values-en/` : ressources anglaises.
 - `AndroidManifest.xml` : configuration de l'application.
+
+## 7. Intégration continue et Releases
+
+Le workflow GitHub Actions `.github/workflows/android.yml` s'exécute sur chaque push de branche, chaque Pull Request et chaque tag commençant par `v` (par exemple `v1.0.0`). Il compile l'application en mode Debug et exécute les tests unitaires avec JDK 17 et Android SDK 37. Une compilation ou un test en échec empêche la suite du pipeline.
+
+Pour publier une version, poussez un tag `v*` sur GitHub. Après réussite de la compilation et des tests, le workflow crée une GitHub Release associée à ce tag et y joint l'APK Debug `app-isolatedTest-debug.apk`. Le job de publication utilise uniquement le `GITHUB_TOKEN` fourni par GitHub Actions avec la permission `contents: write`; aucun secret personnel n'est requis.
+
+Les tâches exécutées localement par la CI sont :
+
+```bash
+./gradlew --no-daemon assembleDebug testIsolatedTestDebugUnitTest
+```
