@@ -18,6 +18,14 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    flavorDimensions += "database"
+    productFlavors {
+        create("isolatedTest") {
+            dimension = "database"
+            applicationIdSuffix = ".isolatedtest"
+        }
+    }
+
     buildTypes {
         release {
             optimization {
