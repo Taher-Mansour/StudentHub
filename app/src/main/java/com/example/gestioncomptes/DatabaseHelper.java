@@ -9,6 +9,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 
 import com.example.gestioncomptes.models.Subject;
 import com.example.gestioncomptes.models.Task;
+import com.example.gestioncomptes.models.User;
 
 import org.mindrot.jbcrypt.BCrypt;
 
@@ -247,6 +248,146 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         cursor.close();
 
         return userId;
+    }
+
+    // Récupérer un utilisateur par son identifiant
+    public User getUserById(int userId) {
+
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        Cursor cursor = db.query(
+                "users",
+                new String[]{"id", "nom", "prenom", "email"},
+                "id = ?",
+                new String[]{String.valueOf(userId)},
+                null,
+                null,
+                null
+        );
+
+        User user = null;
+
+        if (cursor.moveToFirst()) {
+            user = new User(
+                    cursor.getInt(cursor.getColumnIndexOrThrow("id")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("nom")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("prenom")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("email")),
+                    ""
+            );
+        }
+
+        cursor.close();
+
+        return user;
+    }
+
+    // Vérifier si un email est déjà utilisé par un autre utilisateur
+    public boolean emailExistePourAutreUtilisateur(String email, int userIdExclu) {
+
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        Cursor cursor = db.query(
+                "users",
+                new String[]{"id"},
+                "LOWER(TRIM(email)) = LOWER(TRIM(?)) AND id != ?",
+                new String[]{
+                        email == null ? "" : email,
+                        String.valueOf(userIdExclu)
+                },
+                null,
+                null,
+                null
+        );
+
+        boolean existe = cursor.moveToFirst();
+
+        cursor.close();
+
+        return existe;
+    }
+
+    // Modifier les informations du profil utilisateur
+    public boolean modifierProfilUtilisateur(int userId,
+                                             String nom,
+                                             String prenom,
+                                             String email) {
+
+        if (emailExistePourAutreUtilisateur(email, userId)) {
+            return false;
+        }
+
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        ContentValues values = new ContentValues();
+        values.put("nom", nom);
+        values.put("prenom", prenom);
+        values.put("email", email);
+
+        int resultat = db.update(
+                "users",
+                values,
+                "id = ?",
+                new String[]{String.valueOf(userId)}
+        );
+
+        return resultat > 0;
+    }
+
+    // Vérifier le mot de passe actuel d'un utilisateur par son identifiant
+    public boolean verifierMotDePasse(int userId, String motDePasse) {
+
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        Cursor cursor = db.query(
+                "users",
+                new String[]{"password"},
+                "id = ?",
+                new String[]{String.valueOf(userId)},
+                null,
+                null,
+                null
+        );
+
+        boolean valide = false;
+
+        if (cursor.moveToFirst()) {
+            String passwordHash = cursor.getString(0);
+            valide = BCrypt.checkpw(motDePasse, passwordHash);
+        }
+
+        cursor.close();
+
+        return valide;
+    }
+
+    // Modifier le mot de passe d'un utilisateur
+    public boolean modifierMotDePasse(int userId,
+                                        String ancienMotDePasse,
+                                        String nouveauMotDePasse) {
+
+        if (!verifierMotDePasse(userId, ancienMotDePasse)) {
+            return false;
+        }
+
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        String nouveauHash = BCrypt.hashpw(
+                nouveauMotDePasse,
+                BCrypt.gensalt(10)
+        );
+
+        ContentValues values = new ContentValues();
+        values.put("password", nouveauHash);
+
+        int resultat = db.update(
+                "users",
+                values,
+                "id = ?",
+                new String[]{String.valueOf(userId)}
+        );
+
+        return resultat > 0;
     }
 
     // =========================================================

@@ -2,16 +2,30 @@ package com.example.gestioncomptes.models;
 
 public class User {
 
+    private int id;
     private String nom;
     private String prenom;
     private String email;
     private String password;
 
     public User(String nom, String prenom, String email, String password) {
+        this(0, nom, prenom, email, password);
+    }
+
+    public User(int id, String nom, String prenom, String email, String password) {
+        this.id = id;
         this.nom = nom;
         this.prenom = prenom;
         this.email = email;
         this.password = password;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getNom() {

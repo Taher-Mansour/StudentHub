@@ -15,6 +15,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.gestioncomptes.models.Subject;
 import com.example.gestioncomptes.models.Task;
+import com.example.gestioncomptes.models.User;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -26,6 +27,7 @@ import java.util.Locale;
 public class HomeActivity extends AppCompatActivity {
 
 
+    private TextView tvHomeAvatar;
     private TextView tvVoirMatieres;
     private TextView tvVoirTaches;
 
@@ -65,6 +67,7 @@ public class HomeActivity extends AppCompatActivity {
     private void initialiserComposants() {
 
 
+        tvHomeAvatar = findViewById(R.id.tvHomeAvatar);
         tvVoirMatieres = findViewById(R.id.tvVoirMatieres);
         tvVoirTaches = findViewById(R.id.tvVoirTaches);
 
@@ -77,8 +80,27 @@ public class HomeActivity extends AppCompatActivity {
 
     private void configurerNavigation() {
         BottomNavigation.configure(this, BottomNavigation.TAB_HOME);
+        tvHomeAvatar.setOnClickListener(v -> ouvrirProfil());
         tvVoirMatieres.setOnClickListener(v -> ouvrirMatieres());
         tvVoirTaches.setOnClickListener(v -> ouvrirTaches());
+    }
+
+    private void ouvrirProfil() {
+        if (userId == -1) {
+            Toast.makeText(
+                    this,
+                    R.string.user_not_found,
+                    Toast.LENGTH_SHORT
+            ).show();
+            return;
+        }
+
+        Intent intent = new Intent(
+                HomeActivity.this,
+                ProfileActivity.class
+        );
+        intent.putExtra("USER_ID", userId);
+        startActivity(intent);
     }
 
     private void ouvrirMatieres() {
@@ -135,6 +157,15 @@ public class HomeActivity extends AppCompatActivity {
             tvNombreMatieres.setText("0");
             tvTachesRestantes.setText("0");
             return;
+        }
+
+        User user = databaseHelper.getUserById(userId);
+        if (user != null) {
+            tvHomeAvatar.setText(
+                    ProfileUtils.obtenirInitiales(user.getPrenom(), user.getNom())
+            );
+        } else {
+            tvHomeAvatar.setText("?");
         }
 
         ArrayList<Subject> subjects =

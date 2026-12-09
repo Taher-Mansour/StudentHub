@@ -305,4 +305,23 @@
     <string name="calendar_accessibility_one_task">tâche</string>
     <string name="calendar_accessibility_many_tasks">tâches</string>
     <string name="task_date_placeholder">Sélectionner une date</string>
+
+    <!-- Profil -->
+    <string name="profile_subtitle">Gérez votre compte et vos informations.</string>
+    <string name="profile_banner_label">MON COMPTE</string>
+    <string name="profile_personal_info">Informations personnelles</string>
+    <string name="profile_account_management">Gestion du compte</string>
+    <string name="profile_edit_info">Modifier mes informations</string>
+    <string name="profile_change_password">Changer le mot de passe</string>
+    <string name="profile_updated">Profil mis à jour avec succès.</string>
+    <string name="profile_update_error">Erreur lors de la mise à jour du profil.</string>
+    <string name="profile_current_password_hint">Mot de passe actuel</string>
+    <string name="profile_new_password_hint">Nouveau mot de passe</string>
+    <string name="profile_current_password_required">Veuillez saisir votre mot de passe actuel.</string>
+    <string name="profile_current_password_invalid">Mot de passe actuel incorrect.</string>
+    <string name="profile_password_updated">Mot de passe modifié avec succès.</string>
+    <string name="profile_password_update_error">Erreur lors de la modification du mot de passe.</string>
+    <string name="profile_logout_title">Se déconnecter ?</string>
+    <string name="profile_logout_message">Voulez-vous vraiment vous déconnecter de votre compte ?</string>
+    <string name="profile_logout_success">Déconnexion réussie.</string>
 </resources>

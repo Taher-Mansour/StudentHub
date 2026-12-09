@@ -50,13 +50,17 @@
                 </LinearLayout>
 
                 <TextView
+                    android:id="@+id/tvHomeAvatar"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:gravity="center"
                     android:background="@drawable/bg_home_avatar"
                     android:textColor="@color/white"
                     android:textSize="16sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="@string/profile" />
 
             </LinearLayout>
 

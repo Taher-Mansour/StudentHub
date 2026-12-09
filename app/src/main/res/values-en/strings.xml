@@ -303,4 +303,23 @@
     <string name="calendar_accessibility_one_task">task</string>
     <string name="calendar_accessibility_many_tasks">tasks</string>
     <string name="task_date_placeholder">Select a date</string>
+
+    <!-- Profile -->
+    <string name="profile_subtitle">Manage your account and personal information.</string>
+    <string name="profile_banner_label">MY ACCOUNT</string>
+    <string name="profile_personal_info">Personal information</string>
+    <string name="profile_account_management">Account management</string>
+    <string name="profile_edit_info">Edit my information</string>
+    <string name="profile_change_password">Change password</string>
+    <string name="profile_updated">Profile updated successfully.</string>
+    <string name="profile_update_error">Error while updating the profile.</string>
+    <string name="profile_current_password_hint">Current password</string>
+    <string name="profile_new_password_hint">New password</string>
+    <string name="profile_current_password_required">Please enter your current password.</string>
+    <string name="profile_current_password_invalid">Incorrect current password.</string>
+    <string name="profile_password_updated">Password updated successfully.</string>
+    <string name="profile_password_update_error">Error while updating the password.</string>
+    <string name="profile_logout_title">Log out?</string>
+    <string name="profile_logout_message">Are you sure you want to log out of your account?</string>
+    <string name="profile_logout_success">Logged out successfully.</string>
 </resources>

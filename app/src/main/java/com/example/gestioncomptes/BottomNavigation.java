@@ -2,7 +2,6 @@ package com.example.gestioncomptes;
 
 import android.content.Intent;
 import android.view.View;
-import android.widget.Toast;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -14,6 +13,7 @@ public final class BottomNavigation {
     public static final int TAB_TASKS = 2;
     public static final int TAB_ARCHIVES = 3;
     public static final int TAB_CALENDAR = 4;
+    public static final int TAB_PROFILE = 5;
 
     private BottomNavigation() { }
 
@@ -29,15 +29,8 @@ public final class BottomNavigation {
                 ArchivesActivity.class, TAB_ARCHIVES, selectedTab, userId);
         configureItem(activity, R.id.navCalendar, R.id.iconNavCalendar, R.id.labelNavCalendar,
                 MonthlyCalendarActivity.class, TAB_CALENDAR, selectedTab, userId);
-        View profile = activity.findViewById(R.id.navProfil);
-        ImageView profileIcon = activity.findViewById(R.id.iconNavProfil);
-        TextView profileLabel = activity.findViewById(R.id.labelNavProfil);
-        int profileTint = activity.getColor(R.color.text_secondary);
-        profileIcon.setColorFilter(profileTint);
-        profileLabel.setTextColor(profileTint);
-        profile.setContentDescription(profileLabel.getText());
-        profile.setOnClickListener(view -> Toast.makeText(
-                activity, R.string.profile_section, Toast.LENGTH_SHORT).show());
+        configureItem(activity, R.id.navProfil, R.id.iconNavProfil, R.id.labelNavProfil,
+                ProfileActivity.class, TAB_PROFILE, selectedTab, userId);
     }
 
     private static void configureItem(
