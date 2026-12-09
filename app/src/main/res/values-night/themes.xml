@@ -1,5 +1,5 @@
 <resources>
-    <style name="Base.Theme.GestionComptes" parent="Theme.Material3.Light.NoActionBar">
+    <style name="Base.Theme.GestionComptes" parent="Theme.Material3.Dark.NoActionBar">
         <item name="colorPrimary">@color/brand_primary</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorSecondary">@color/brand_secondary</item>
@@ -10,8 +10,9 @@
         <item name="colorOutline">@color/outline</item>
         <item name="android:statusBarColor">@color/brand_primary_dark</item>
         <item name="android:navigationBarColor">@color/screen_background</item>
-        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowLightNavigationBar">false</item>
         <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
         <item name="android:fontFamily">sans</item>
         <item name="android:windowBackground">@color/screen_background</item>
         <item name="android:colorAccent">@color/brand_primary</item>

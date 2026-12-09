@@ -7,6 +7,7 @@ import android.util.Patterns;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -17,6 +18,7 @@ import com.example.gestioncomptes.models.Task;
 import com.example.gestioncomptes.models.User;
 
 import java.util.ArrayList;
+import java.util.function.Consumer;
 
 public class ProfileActivity extends AppCompatActivity {
 
@@ -28,6 +30,11 @@ public class ProfileActivity extends AppCompatActivity {
     private TextView tvProfileFirstName;
     private TextView tvProfileLastName;
     private TextView tvProfileEmailDetail;
+    private TextView tvProfileThemeValue;
+    private TextView tvProfileLanguageValue;
+
+    private LinearLayout llThemePreference;
+    private LinearLayout llLanguagePreference;
 
     private Button btnEditProfile;
     private Button btnChangePassword;
@@ -74,6 +81,11 @@ public class ProfileActivity extends AppCompatActivity {
         tvProfileFirstName = findViewById(R.id.tvProfileFirstName);
         tvProfileLastName = findViewById(R.id.tvProfileLastName);
         tvProfileEmailDetail = findViewById(R.id.tvProfileEmailDetail);
+        tvProfileThemeValue = findViewById(R.id.tvProfileThemeValue);
+        tvProfileLanguageValue = findViewById(R.id.tvProfileLanguageValue);
+
+        llThemePreference = findViewById(R.id.llThemePreference);
+        llLanguagePreference = findViewById(R.id.llLanguagePreference);
 
         btnEditProfile = findViewById(R.id.btnEditProfile);
         btnChangePassword = findViewById(R.id.btnChangePassword);
@@ -81,6 +93,8 @@ public class ProfileActivity extends AppCompatActivity {
     }
 
     private void configurerActions() {
+        llThemePreference.setOnClickListener(v -> ouvrirDialogueTheme());
+        llLanguagePreference.setOnClickListener(v -> ouvrirDialogueLangue());
         btnEditProfile.setOnClickListener(v -> ouvrirDialogueModificationProfil());
         btnChangePassword.setOnClickListener(v -> ouvrirDialogueMotDePasse());
         btnLogout.setOnClickListener(v -> confirmerDeconnexion());
@@ -111,6 +125,111 @@ public class ProfileActivity extends AppCompatActivity {
         ArrayList<Task> tasks = databaseHelper.getTasksByUserId(userId);
         tvProfileSubjectsCount.setText(String.valueOf(subjects != null ? subjects.size() : 0));
         tvProfileTasksCount.setText(String.valueOf(tasks != null ? tasks.size() : 0));
+        afficherPreferences();
+    }
+
+    private void afficherPreferences() {
+        tvProfileThemeValue.setText(libelleTheme(AppPreferences.getTheme(this)));
+        tvProfileLanguageValue.setText(libelleLangue(AppPreferences.getLangue(this)));
+    }
+
+    private String libelleTheme(String theme) {
+        if (AppPreferences.THEME_LIGHT.equals(theme)) {
+            return getString(R.string.theme_light);
+        }
+        if (AppPreferences.THEME_DARK.equals(theme)) {
+            return getString(R.string.theme_dark);
+        }
+        return getString(R.string.theme_system);
+    }
+
+    private String libelleLangue(String langue) {
+        if (AppPreferences.LANGUAGE_FRENCH.equals(langue)) {
+            return getString(R.string.language_french);
+        }
+        if (AppPreferences.LANGUAGE_ENGLISH.equals(langue)) {
+            return getString(R.string.language_english);
+        }
+        return getString(R.string.language_system);
+    }
+
+    private void ouvrirDialogueTheme() {
+        String[] codes = {
+                AppPreferences.THEME_SYSTEM,
+                AppPreferences.THEME_LIGHT,
+                AppPreferences.THEME_DARK
+        };
+        String[] libelles = {
+                getString(R.string.theme_system),
+                getString(R.string.theme_light),
+                getString(R.string.theme_dark)
+        };
+        ouvrirDialogueSelection(
+                R.string.profile_theme_dialog_title,
+                codes,
+                libelles,
+                AppPreferences.getTheme(this),
+                code -> {
+                    AppPreferences.setTheme(this, code);
+                    afficherPreferences();
+                    Toast.makeText(this, R.string.profile_theme_updated, Toast.LENGTH_SHORT).show();
+                }
+        );
+    }
+
+    private void ouvrirDialogueLangue() {
+        String[] codes = {
+                AppPreferences.LANGUAGE_SYSTEM,
+                AppPreferences.LANGUAGE_FRENCH,
+                AppPreferences.LANGUAGE_ENGLISH
+        };
+        String[] libelles = {
+                getString(R.string.language_system),
+                getString(R.string.language_french),
+                getString(R.string.language_english)
+        };
+        ouvrirDialogueSelection(
+                R.string.profile_language_dialog_title,
+                codes,
+                libelles,
+                AppPreferences.getLangue(this),
+                code -> {
+                    AppPreferences.setLangue(this, code);
+                    afficherPreferences();
+                    Toast.makeText(this, R.string.profile_language_updated, Toast.LENGTH_SHORT).show();
+                }
+        );
+    }
+
+    private void ouvrirDialogueSelection(
+            int titleResId,
+            String[] codes,
+            String[] libelles,
+            String valeurActuelle,
+            Consumer<String> onSelected
+    ) {
+        int selection = indexDansTableau(codes, valeurActuelle);
+
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle(titleResId)
+                .setSingleChoiceItems(libelles, selection, (d, which) -> {
+                    d.dismiss();
+                    onSelected.accept(codes[which]);
+                })
+                .setNegativeButton(R.string.cancel, (d, which) -> d.dismiss())
+                .create();
+
+        styliserDialogue(dialog, getColor(R.color.brand_primary));
+        dialog.show();
+    }
+
+    private int indexDansTableau(String[] valeurs, String cible) {
+        for (int i = 0; i < valeurs.length; i++) {
+            if (valeurs[i].equals(cible)) {
+                return i;
+            }
+        }
+        return 0;
     }
 
     private void ouvrirDialogueModificationProfil() {

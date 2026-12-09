@@ -322,4 +322,17 @@
     <string name="profile_logout_title">Log out?</string>
     <string name="profile_logout_message">Are you sure you want to log out of your account?</string>
     <string name="profile_logout_success">Logged out successfully.</string>
+    <string name="profile_preferences">Preferences</string>
+    <string name="profile_theme">Theme</string>
+    <string name="profile_language">Language</string>
+    <string name="profile_theme_dialog_title">Choose a theme</string>
+    <string name="profile_language_dialog_title">Choose a language</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="language_system">System</string>
+    <string name="language_french">French</string>
+    <string name="language_english">English</string>
+    <string name="profile_theme_updated">Theme updated.</string>
+    <string name="profile_language_updated">Language updated.</string>
 </resources>

@@ -324,4 +324,17 @@
     <string name="profile_logout_title">Se déconnecter ?</string>
     <string name="profile_logout_message">Voulez-vous vraiment vous déconnecter de votre compte ?</string>
     <string name="profile_logout_success">Déconnexion réussie.</string>
+    <string name="profile_preferences">Préférences</string>
+    <string name="profile_theme">Thème</string>
+    <string name="profile_language">Langue</string>
+    <string name="profile_theme_dialog_title">Choisir un thème</string>
+    <string name="profile_language_dialog_title">Choisir une langue</string>
+    <string name="theme_system">Système</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="language_system">Système</string>
+    <string name="language_french">Français</string>
+    <string name="language_english">Anglais</string>
+    <string name="profile_theme_updated">Thème mis à jour.</string>
+    <string name="profile_language_updated">Langue mise à jour.</string>
 </resources>

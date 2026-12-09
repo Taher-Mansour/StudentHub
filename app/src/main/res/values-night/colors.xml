@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_primary">#14968C</color>
+    <color name="brand_primary_dark">#0F766E</color>
+    <color name="brand_primary_light">#163834</color>
+    <color name="brand_secondary">#F27A64</color>
+    <color name="hero_text">#D9F2EC</color>
+    <color name="screen_background">#0F1716</color>
+    <color name="surface">#182422</color>
+    <color name="text_primary">#ECF5F2</color>
+    <color name="text_secondary">#A6B8B3</color>
+    <color name="text_muted">#7C908B</color>
+    <color name="outline">#2A3B37</color>
+    <color name="warning">#F59E0B</color>
+    <color name="warning_surface">#3A2914</color>
+    <color name="success">#4ADE80</color>
+    <color name="success_surface">#163326</color>
+    <color name="subject_primary">#14968C</color>
+    <color name="subject_delete">#F87171</color>
+    <color name="error_surface">#3B1B1D</color>
+    <color name="calendar_todo_blue">#60A5FA</color>
+    <color name="calendar_todo_surface">#1A2C42</color>
+</resources>
